@@ -23,13 +23,14 @@ where to find details in the original sources.
 
 ## Why we share selected data
 
-- The shared files were built from ICPSR and OpenAlex records. We link to
-  the original sources and provide [code and instructions](docs/reproduction.md)
-  showing how we processed the records and built the study data.
-- The full researcher-pair files are large. We provide the
-  [code that builds those files and calculates the analysis variables](docs/data_dictionary.md),
-  along with summary results for the paper. Rebuilding the original
-  researcher-pair files requires the historical inputs and matching files.
+- **Source data.** We share selected data derived from ICPSR and OpenAlex
+  records. To respect the original providers’ redistribution terms, we link
+  to the source files and provide [code and instructions](docs/reproduction.md)
+  for building the study data.
+- **Researcher-pair data.** The full researcher-pair files are large, so we
+  share summary results and the [code used to construct the pairs and calculate
+  the analysis variables](docs/data_dictionary.md). Recreating the original
+  pairs requires the input data and matching files used in the study.
 
 | Location | Contents |
 | --- | --- |
