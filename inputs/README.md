@@ -28,6 +28,9 @@ The released CSV matched the local analysis copy by SHA-256.
 
 The bibliography workbook `ICPSR_BIBLIOGRAPHY.xlsx` requires separate sourcing.
 The Zenodo ZIP does not contain that workbook. See the [ICPSR study record](https://doi.org/10.3886/ICPSR38845.v1)
-for the dataset and access information. The author-level match crosswalk and
-cohort identifiers are held separately. The foundation script requires the
-historical crosswalk with the fields listed above.
+for the dataset and access information. The [initial cohort CSV](../data/focal_openalex_author_ids_prefilter.csv) contains only
+the 53,971 unique OpenAlex author IDs before profile filtering. The IDs were
+extracted from the historical cohort input using the foundation script's
+trim, uppercase, and deduplication rules. OpenAlex releases its data under
+[CC0](https://help.openalex.org/data/licenses/). To run the foundation stage,
+use the original cohort Parquet and author–publication crosswalk listed above.
