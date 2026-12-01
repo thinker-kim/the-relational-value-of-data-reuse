@@ -1,27 +1,25 @@
-# Data dictionary
+# Analysis variables
 
-The [baseline variable dictionary](../results/baseline/11_paper_variable_dictionary.csv) gives paper labels and measurement windows. [Matched sample flow](../results/baseline/16_paper_sample_flow.csv) records the transitions used for the main analyses.
-
-`adc` is cumulative author data coupling. `coupling_any` is its positive indicator. `newco_main` is first observed direct coauthorship. `mean_post_mncs_primary` is the pair's mean normalized citation performance, modeled as `log1p_mean_post_mncs_primary`. `log1p_abc_observed` represents observed reference coupling. A genuine zero overlap and unavailable reference evidence are treated differently.
+The [variable list](../results/baseline/11_paper_variable_dictionary.csv)
+gives the exact column names and years used for each measure. The
+[sample flow table](../results/baseline/16_paper_sample_flow.csv) shows how
+many researcher pairs were included at each step.
 
 ## Where the variables are constructed
 
-`T` is the dyad index year. The [saved variable dictionary](../results/baseline/11_paper_variable_dictionary.csv)
-lists the individual columns and their windows. The following crosswalk
-identifies the executable implementation for each variable family.
+`T` is the index year for a researcher pair.
 
-| Role | Variables | Construction code |
+| Role | What we measure | Code |
 | --- | --- | --- |
-| Outcome and H3 intermediate variable | First direct coauthorship in `T+3:T+7` | [Coauthorship histories](../scripts/08_build_researcher_histories.py) build first-coauthorship years. [Model engine](../model/model_engine.py) `attach_covariates` assigns `newco_main`. |
-| Outcome | Mean normalized citation impact in `T+3:T+7` and its `log1p` transform | [Annual citation collection](../scripts/06_collect_annual_citations.py), [normalization](../scripts/09_normalize_citation_performance.py), and [model-input adapter](../scripts/13_prepare_model_inputs.py) build work-level citation inputs. [Model engine](../model/model_engine.py) `build_author_index` and `attach_covariates` build the dyad outcome and preserve missing citation histories. |
-| Focal explanatory variable | Cumulative ADC through `T+2`, positive ADC indicator, `log1p(ADC)`, and positive-part log ADC | [Researcher histories](../scripts/08_build_researcher_histories.py) links authors, works, and studies. [ADC construction](../scripts/10_compute_author_data_coupling.py) builds the shared-data exposure. The [model engine](../model/model_engine.py) constructs sampled zeros, combines positive and zero dyads, and applies model transforms. |
-| Moderator | Count, `log1p`, and presence of mutual coauthors strictly before `T` | [Coauthorship histories](../scripts/08_build_researcher_histories.py) and [model engine](../model/model_engine.py) `add_mutual` and the model-fitting functions. |
-| Control | Pre-index topical cosine similarity | [Metadata export](../scripts/04_export_openalex_metadata.py), [model-input adapter](../scripts/13_prepare_model_inputs.py), and [model engine](../model/model_engine.py) `build_topic_tables`, `topic_profile`, and `add_topic`. The engine uses weighted top-three topics over `T-5:T-1`. |
-| Controls | Recent publication count, baseline normalized citation impact, prior data-citing publications, prior coauthor degree, prior ADC-network degree, and career age | [Researcher histories](../scripts/08_build_researcher_histories.py), [citation normalization](../scripts/09_normalize_citation_performance.py), [ADC construction](../scripts/10_compute_author_data_coupling.py), and [model engine](../model/model_engine.py) `build_author_index` and `attach_covariates`. The engine constructs the specified dyad means, minima, gaps, and log transforms. |
-| Controls | Ever ICPSR PI count and ever shared institution | [Foundation input staging](../scripts/01_prepare_icpsr_inputs.py), [institution export](../scripts/export_institutions.py), [model-input adapter](../scripts/13_prepare_model_inputs.py), and [model engine](../model/model_engine.py) `add_ever_controls`. |
-| Robustness exposure and control | Third-party-adjusted ADC, observed-reference ABC, and their combined specification | [Third-party evidence adjustment](../scripts/14_compute_third_party_adjusted_adc.py), [reference histories](../scripts/08_build_researcher_histories.py), and [model runner](../scripts/15_run_hypothesis_models.py). |
-| Robustness outcome input | Citation normalization restricted to complete five-year windows | [Model-input adapter](../scripts/13_prepare_model_inputs.py) and [model runner](../scripts/15_run_hypothesis_models.py) with `--mode strict5`. |
-| Supplementary measures | Shared-dataset age and popularity | [Dataset covariates](../scripts/12_compute_dataset_covariates.py) calculates these on shared datasets for supplementary use. |
+| Outcome and H3 intermediate variable | First coauthorship in years `T+3` through `T+7` (`newco_main`). | [Coauthorship histories](../scripts/08_build_researcher_histories.py) find the first year a pair published together. The [model engine](../model/model_engine.py) sets the outcome in `attach_covariates`. |
+| Outcome | The pair’s mean normalized citation performance for publications in `T+3` through `T+7`, modeled as `log(1 + mean citation performance)`. | [Annual citation collection](../scripts/06_collect_annual_citations.py), [citation normalization](../scripts/09_normalize_citation_performance.py), and [model input preparation](../scripts/13_prepare_model_inputs.py) build the publication-level inputs. The [model engine](../model/model_engine.py) builds the pair outcome in `build_author_index` and `attach_covariates`. It keeps missing citation values as missing. |
+| Explanatory variable | Cumulative author data coupling (ADC) through `T+2` (`adc`), whether ADC is positive (`coupling_any`), and the log measures used in the models. | [Researcher histories](../scripts/08_build_researcher_histories.py) link authors, publications, and studies. [ADC construction](../scripts/10_compute_author_data_coupling.py) calculates ADC. The [model engine](../model/model_engine.py) matches zero-ADC pairs and applies the log transformations. |
+| Moderator | Number of mutual coauthors before `T`, whether there are any, and `log(1 + mutual coauthors)`. | [Coauthorship histories](../scripts/08_build_researcher_histories.py) supply coauthor links. The [model engine](../model/model_engine.py) counts common coauthors in `add_mutual` and builds the ADC interaction in `run_models`. |
+| Control | Similarity of research topics in `T-5` through `T-1`. | [Metadata export](../scripts/04_export_openalex_metadata.py) and [model input preparation](../scripts/13_prepare_model_inputs.py) supply the topics. The [model engine](../model/model_engine.py) uses the three highest-scoring topics per publication and computes cosine similarity. See `build_topic_tables`, `topic_profile`, and `add_topic`. |
+| Controls | Prior publication counts, citation performance, publications citing datasets, coauthor counts, ADC network connections, and career age. | [Researcher histories](../scripts/08_build_researcher_histories.py), [citation normalization](../scripts/09_normalize_citation_performance.py), and [ADC construction](../scripts/10_compute_author_data_coupling.py) supply the inputs. The [model engine](../model/model_engine.py) combines each researcher’s measures into pair-level controls in `build_author_index` and `attach_covariates`. |
+| Controls | Number of researchers in the pair with a recorded ICPSR PI role and whether the two researchers ever shared an institution in the records used. | [ICPSR input preparation](../scripts/01_prepare_icpsr_inputs.py), [affiliation export](../scripts/export_institutions.py), and [model input preparation](../scripts/13_prepare_model_inputs.py) supply the records. The [model engine](../model/model_engine.py) builds the controls in `add_ever_controls`. |
+| Robustness analyses | ADC adjusted for common third-party coauthors, author bibliographic coupling (ABC), and both adjustments together. | [Third-party ADC adjustment](../scripts/14_compute_third_party_adjusted_adc.py), [reference histories](../scripts/08_build_researcher_histories.py), and the [model runner](../scripts/15_run_hypothesis_models.py). ABC uses observed references. A pair with no shared references is kept distinct from a pair with missing reference data. |
+| Robustness analysis | Citation performance based on complete five-year citation windows. | [Model input preparation](../scripts/13_prepare_model_inputs.py) builds the input for [model runner](../scripts/15_run_hypothesis_models.py) mode `strict5`. |
+| Supplementary measures | Age and popularity of datasets used by both researchers. | [Dataset measures](../scripts/12_compute_dataset_covariates.py). |
 
-The [execution guide](reproduction.md) gives the order for building these inputs
-and fitting the main, robustness, and supplementary models.
+See the [run steps](reproduction.md) for the order of these analyses.

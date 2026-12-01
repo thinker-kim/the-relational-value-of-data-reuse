@@ -10,25 +10,22 @@ analysis variables and run the main and robustness analyses.
 
 | Location | Contents |
 | --- | --- |
-| [`data/`](data/) | One CSV for 52,471 researchers, researcher affiliations, PI records, and ICPSR publication and study links keyed by the original `REF_ID`. |
-| [`scripts/`](scripts/) · [`model/`](model/) | Collection, variable construction, and the shared model engine. The model runner fits `baseline`, `abc`, `thirdparty`, `combined`, and `strict5`. |
-| [`results/`](results/) | Selected aggregate CSVs supporting the manuscript and supplement. |
-| [`docs/`](docs/) | Execution instructions, variable definitions, and the table and figure index. |
+| [`data/`](data/) | One CSV with 52,471 researcher IDs, available names and affiliations, principal investigator (PI) records, and links between publications and ICPSR studies. |
+| [`scripts/`](scripts/) · [`model/`](model/) | Code to collect publication records, build variables, and run the main and robustness analyses. |
+| [`results/`](results/) | Summary results for the paper and supplement. |
+| [`docs/`](docs/) | Steps for running the code, variable definitions, and a guide to the tables and figures. |
 
-Start with `bash scripts/run_pipeline.sh quickstart ./rendered-figures`
-after installing the dependencies. It verifies the shared files and draws
-Figures 2–4 from the included results.
+Follow the [setup and run steps](docs/reproduction.md) to check the shared
+data and recreate Figures 2–4.
 
-- [Reproduction and data construction](docs/reproduction.md)
 - [Outcomes, explanatory variables, and controls](docs/data_dictionary.md)
 - [Manuscript table and figure index](docs/output_mapping.csv)
 
 The original MICA administrative data are documented in the
 [Scientific Data article](https://www.nature.com/articles/s41597-024-03303-2#Sec6)
 and distributed as [ICPSR 38845 v1](https://doi.org/10.3886/ICPSR38845.v1).
-The package shares selected identifiers, metadata, and aggregate results.
-Original source files and full publication and affiliation histories are
-held separately. The exact study metadata CSV is available from the
+The original source files and full publication and affiliation histories are
+kept separately. The study metadata CSV used in the analysis is available in the
 [MICA v1.0 release](https://doi.org/10.5281/zenodo.8432666).
 
 A versioned archive is planned on Zenodo. The DOI will be added once available.
