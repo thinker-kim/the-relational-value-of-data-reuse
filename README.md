@@ -18,6 +18,6 @@ The original ICPSR administrative data come from the MICA project, described by 
 
 ## Data sharing
 
-We share aggregate analysis outputs and a [one-column list of 53,971 unique OpenAlex author IDs](data/focal_openalex_author_ids_prefilter.csv). The IDs identify the initial researcher cohort before OpenAlex profile filtering. Original third-party files and author–publication matching records are retained separately because of redistribution restrictions or unresolved permissions. See the [input guide](inputs/README.md) for source access and the [reproduction guide](docs/reproduction.md) for the inputs needed to refit the models.
+We share aggregate analysis outputs and a [one-column list of 52,471 unique OpenAlex author IDs](data/focal_openalex_author_ids.csv). The IDs identify the researcher cohort retained after OpenAlex profile filtering. Original third-party files and author–publication matching records are retained separately because of redistribution restrictions or unresolved permissions. See the [input guide](inputs/README.md) for source access and the [reproduction guide](docs/reproduction.md) for the inputs needed to refit the models.
 
 A versioned archival release of this replication package on Zenodo is planned in the near future. The DOI will be added once the archive is available.
