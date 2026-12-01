@@ -32,7 +32,7 @@ ADC_ENABLE_LIVE_API=1 bash scripts/run_pipeline.sh collect
 
 The [collector](../scripts/02_collect_openalex_works.py) reads the `author`
 rows in the shared CSV and uses their IDs to find publications in OpenAlex.
-Use the same output folder to resume an interrupted run. The [exporter](../scripts/04_export_openalex_metadata.py)
+The export starts after the requested authors are complete. Use the same output folder to resume an interrupted run. The [exporter](../scripts/04_export_openalex_metadata.py)
 saves publication years, authors, affiliations, references, and topics.
 Current OpenAlex records may differ from the records we used.
 

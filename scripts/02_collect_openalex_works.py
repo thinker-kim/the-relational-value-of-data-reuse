@@ -167,6 +167,10 @@ for index, aid in enumerate(aids,1):
         c.commit()
         print(f"ERROR author {aid}: {str(e).replace(key, '[redacted]')}",flush=True)
 
+completed_ids = {row[0] for row in c.execute("SELECT author_id FROM progress WHERE status='done'")}
+remaining = len(set(aids) - completed_ids)
 print('Final statuses:',c.execute('SELECT status, COUNT(*) FROM progress GROUP BY status').fetchall(),flush=True)
 print('Stored pages:', c.execute('SELECT COUNT(*) FROM pages').fetchone()[0],flush=True)
 c.close()
+if remaining:
+    sys.exit(f'{remaining:,} target authors are incomplete. Rerun with the same output folder to resume.')
