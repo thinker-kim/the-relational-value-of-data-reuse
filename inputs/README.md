@@ -14,7 +14,7 @@ Stage authorized copies at the following paths inside the private `ADC_ROOT`.
 | `raw/openalex/incoming.sqlite` | Annual citation records and collection state |
 | `staging/zero_checkpoints_abc/` | Original ABC matched-zero checkpoints |
 
-The foundation script uses `REF_ID`, `matched_sci_id`, `AUTHOR`, `AUTHOR_FIRST_LAST`, `matched_sci_name`, `DOI`, `YEAR_PUB`, and `STUD_NUMS` when creating the matched-bibliography intermediate. An ID-only projection has not been demonstrated to reproduce that output. Retain the original inputs locally. Candidate cohort and matching files were located outside the release checkout. The PI input and archived checkpoint were not found in the supplied analysis archives. See [source provenance](../docs/data_sources.md).
+The original matching and cohort construction code is unavailable in the supplied archives. The [foundation script](../scripts/01_prepare_icpsr_inputs.py) starts from those historical inputs. It uses `REF_ID`, `matched_sci_id`, `AUTHOR`, `AUTHOR_FIRST_LAST`, `matched_sci_name`, `DOI`, `YEAR_PUB`, and `STUD_NUMS` when creating the matched-bibliography intermediate. An ID-only projection has not been demonstrated to reproduce that output. Retain the original inputs locally. Candidate cohort and matching files were located outside the release checkout. The PI input and archived checkpoint were not found in the supplied analysis archives. See [source provenance](../docs/data_sources.md).
 
 ## Obtain the ICPSR study metadata
 
