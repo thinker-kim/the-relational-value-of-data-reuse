@@ -42,7 +42,7 @@ if [[ "$stage" == works || "$stage" == citations ]]; then
     echo "Set ADC_ENABLE_LIVE_API=1 to opt in to collection." >&2; exit 2
   fi
 fi
-for subdir in scripts reference_v45; do
+for subdir in scripts model; do
   target="$ADC_ROOT/$subdir"
   if [[ ! -e "$target" && ! -L "$target" ]]; then
     ln -s "$repo/$subdir" "$target"

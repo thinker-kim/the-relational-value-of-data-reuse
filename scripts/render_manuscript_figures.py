@@ -14,7 +14,7 @@ plt.rcParams.update({'font.family':'DejaVu Sans', 'font.size':9, 'pdf.fonttype':
 
 def load_table(archive_path, filename):
     if archive_path.is_dir():
-        return pd.read_csv(archive_path / "v45_baseline" / filename)
+        return pd.read_csv(archive_path / "baseline" / filename)
     with ZipFile(archive_path) as archive:
         with archive.open(f"v45_baseline/{filename}") as table:
             return pd.read_csv(table)
@@ -93,7 +93,7 @@ def draw_indirect(archive_path, output):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Render JASIST Figures 2–4 from the saved v45 baseline results.")
+    parser = argparse.ArgumentParser(description="Render JASIST Figures 2–4 from the saved baseline results.")
     parser.add_argument("results_zip", type=Path, help="Results folder or original results.zip")
     parser.add_argument("--output", type=Path, default=Path("figures"), help="Destination for PDF and PNG files")
     args = parser.parse_args()

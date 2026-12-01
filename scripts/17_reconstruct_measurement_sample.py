@@ -46,7 +46,7 @@ def load_abc_engine():
     for node in tree.body:
         if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='out' for t in node.targets):
             text=ast.get_source_segment(source,node)
-            if "results/v45_" in text: cutoff.append(node.lineno)
+            if "results/" in text: cutoff.append(node.lineno)
     if len(cutoff)!=1 or not source.rstrip().endswith('v.main()'):
         raise RuntimeError('Installed runner layout changed; cannot safely extract ABC setup')
     prefix='\n'.join(source.splitlines()[:cutoff[0]-1])+'\n'

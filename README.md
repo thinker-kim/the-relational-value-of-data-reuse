@@ -10,7 +10,7 @@ Replication materials for the manuscript by Hyowon Kim and Sarah Bratt. ADC meas
 - [Source inventory](docs/file_inventory.csv), [withheld artifact metadata](docs/withheld_artifacts.csv), [script renames](docs/script_renames.csv), and [packaging changes](docs/CHANGELOG.md)
 - [Validation and release review](docs/validation.md)
 
-The point of entry for inspecting saved results is the baseline directory, `results/v45_baseline/`. Additional specifications control for author bibliographic coupling (`abc`), adjust ADC for common third-party coauthors (`thirdparty`), combine those adjustments (`combined`), or apply strict citation windows (`strict5`). Measurement-validation outputs retain their source layout.
+The point of entry for inspecting saved results is the baseline directory, [`results/baseline/`](results/baseline/). Additional specifications control for author bibliographic coupling (`abc`), adjust ADC for common third-party coauthors (`thirdparty`), combine those adjustments (`combined`), or apply strict citation windows (`strict5`). Measurement-validation outputs retain their source layout.
 
 The repository requires private historical inputs to reproduce the analytic samples. Archived numerical outputs are preserved in this checkout. Write regenerated outputs to a separate run directory. See [citation metadata](CITATION.cff) and the [license status](LICENSE).
 

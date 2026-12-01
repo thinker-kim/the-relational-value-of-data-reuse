@@ -10,7 +10,7 @@ from common import P,log,dump
 root=P('results');dest=root/'comparison';dest.mkdir(parents=True,exist_ok=True)
 modes=['baseline','strict5','abc','thirdparty','combined'];coef=[];samples=[];h3=[];missing=[]
 for mode in modes:
- d=root/('v45_'+mode)
+ d=root/mode
  assert (d/'07_main_coefficients.csv').exists(),f'Missing model coefficients for {mode}'
  x=pd.read_csv(d/'07_main_coefficients.csv');x['adjustment']=mode;coef.append(x)
  y=pd.read_csv(d/'24a_sample_counts_by_analytic_sample_and_coupling_status.csv');y['adjustment']=mode;samples.append(y)

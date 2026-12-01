@@ -26,7 +26,7 @@ def require(condition, reason):
 
 
 def check_sources():
-    for directory in ("scripts", "reference_v45"):
+    for directory in ("scripts", "model"):
         for path in (ROOT / directory).glob("*.py"):
             compile(path.read_bytes(), str(path), "exec")
     runner = ROOT / "scripts/15_run_hypothesis_models.py"
@@ -39,7 +39,7 @@ def check_sources():
     require(len(markers) == 1, "Measurement reconstruction requires one top-level out assignment")
     compile(ast.Module(body=assignments[:markers[0]], type_ignores=[]), str(runner), "exec")
     for item in rows(ROOT / "docs/script_renames.csv"):
-        dest = ROOT / ("reference_v45" if item["release"] == "model_engine.py" else "scripts")
+        dest = ROOT / ("model" if item["release"] == "model_engine.py" else "scripts")
         require((dest / item["release"]).is_file(), f"Missing renamed script: {item['release']}")
 
 
@@ -65,7 +65,7 @@ def check_results():
     }
     shares = []
     for mode in MODES:
-        folder = ROOT / "results" / f"v45_{mode}"
+        folder = ROOT / "results" / mode
         h3, = rows(folder / "19_h3_indirect_association.csv")
         for field in ("n", "a_path", "b_path", "total_c", "indirect_a_times_b"):
             require(math.isclose(float(h3[field]), float(comparison[mode][field]), rel_tol=1e-10),

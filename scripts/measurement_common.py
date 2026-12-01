@@ -5,10 +5,10 @@ import os, json, time, hashlib
 ROOT = Path(os.environ.get('ADC_ROOT', str(Path(__file__).resolve().parents[1]))).resolve()
 OUT = ROOT/'results/measurement_validation'
 CACHE = ROOT/'staging/measurement_validation_cache'
-ABC = ROOT/'results/v45_abc'
+ABC = ROOT/'results/abc'
 ZERO = ROOT/'staging/zero_checkpoints_abc'
 RUNNER = ROOT/'scripts/15_run_hypothesis_models.py'
-LEGACY = ROOT/'reference_v45/model_engine.py'
+LEGACY = ROOT/'model/model_engine.py'
 TP = ROOT/'robustness/thirdparty_adc_by_pair.parquet'
 STUDY = ROOT/'robustness/thirdparty_study_contribution.parquet'
 POS = ROOT/'derived/adc/positive_dyads.parquet'

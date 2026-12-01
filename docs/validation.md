@@ -10,7 +10,7 @@
 
 ## Repository layout audit
 
-The [rename map](script_renames.csv) covers the 19 numbered entry points, three shared helpers, and the model engine at `reference_v45/model_engine.py`. The five `results/v45_*` directories retain their canonical runtime names. Historical QC is under `manifests/historical/`. The private input subdirectories are documented in the [input guide](../inputs/README.md) and are created in the private run directory when authorized inputs are staged.
+The [rename map](script_renames.csv) covers the 19 numbered entry points, three shared helpers, and the model engine at `model/model_engine.py`. The five result directories use the model names directly: `baseline`, `abc`, `thirdparty`, `combined`, and `strict5`. Historical QC is under `manifests/historical/`. The private input subdirectories are documented in the [input guide](../inputs/README.md) and are created in the private run directory when authorized inputs are staged.
 
 The tracked files exclude the watchdog, backups, bytecode, credentials, runtime markers, and raw inputs. The 243 tracked result CSV headers were screened for researcher-, work-, study-, and pair-identifier columns. See the [source inventory](file_inventory.csv) for file-level inclusion and exclusion decisions.
 

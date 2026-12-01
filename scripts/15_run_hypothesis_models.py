@@ -5,7 +5,7 @@ from pathlib import Path
 from common import P,log
 ap=argparse.ArgumentParser();ap.add_argument('--mode',choices=['baseline','abc','thirdparty','combined','strict5'],required=True);ap.add_argument('--positive-file');args=ap.parse_args()
 root=P('staging/v45_inputs')
-file=P('reference_v45/model_engine.py')
+file=P('model/model_engine.py')
 spec=importlib.util.spec_from_file_location('adc_v45',file);v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
 v.ADC_OUT=root;v.FINAL=Path(args.positive_file) if args.positive_file else root/'12_final_adc_analysis_extended.parquet'
 v.AP=root/'04_author_paper_year.parquet';v.PN=root/('05_paper_normalized_strict5.parquet' if args.mode=='strict5' else '05_paper_normalized_c5.parquet')
@@ -99,7 +99,7 @@ if args.mode in ('thirdparty','combined'):
   return corrected
  v.add_ever_controls=with_thirdparty
 # The v4.5 source code performs its standard matched zero selection, models, descriptives and publication plots.
-out=P('results/v45_'+args.mode)
+out=P('results/'+args.mode)
 scratch=P('staging/v45_scratch_'+args.mode)
 zero=P('staging/zero_checkpoints_'+args.mode)
 for p in (out,scratch,zero):p.mkdir(parents=True,exist_ok=True)
