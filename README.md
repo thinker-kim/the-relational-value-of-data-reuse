@@ -5,8 +5,21 @@ citations? This study introduces author data coupling (ADC) to measure shared
 dataset use between researchers. Higher ADC was associated with a greater
 likelihood of first coauthorship and higher citation performance.
 
-This repository provides selected study data and the code used to build the
-analysis variables and run the main and robustness analyses.
+## How we built the study data
+
+We used MICA data to identify publications that cite ICPSR datasets and
+the datasets they cite. We linked the publications and their authors to
+OpenAlex records for publication histories, affiliations, references,
+topics, and citations. We used these records to measure how much data
+researcher pairs used in common and to track later coauthorship and citation
+performance. The source study is [ICPSR 38845 v1](https://doi.org/10.3886/ICPSR38845.v1).
+See the [MICA data paper](https://www.nature.com/articles/s41597-024-03303-2#Sec6)
+and the [study metadata download](https://doi.org/10.5281/zenodo.8432666).
+
+This repository provides the selected study data, summary results, and
+code to build the analysis variables and run the main and robustness
+analyses. See the [data guide](data/README.md) for what is included and
+where to find details in the original sources.
 
 | Location | Contents |
 | --- | --- |
@@ -20,12 +33,5 @@ data and recreate Figures 2–4.
 
 - [Outcomes, explanatory variables, and controls](docs/data_dictionary.md)
 - [Manuscript table and figure index](docs/output_mapping.csv)
-
-The original MICA administrative data are documented in the
-[Scientific Data article](https://www.nature.com/articles/s41597-024-03303-2#Sec6)
-and distributed as [ICPSR 38845 v1](https://doi.org/10.3886/ICPSR38845.v1).
-The original source files and full publication and affiliation histories are
-kept separately. The study metadata CSV used in the analysis is available in the
-[MICA v1.0 release](https://doi.org/10.5281/zenodo.8432666).
 
 A versioned archive is planned on Zenodo. The DOI will be added once available.
