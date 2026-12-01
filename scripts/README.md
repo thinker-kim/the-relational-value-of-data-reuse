@@ -19,11 +19,11 @@ The [variable guide](../docs/data_dictionary.md) explains what each measure mean
 
 | File | What it does |
 | --- | --- |
-| [`08_build_researcher_histories.py`](08_build_researcher_histories.py) | Builds publication, first coauthorship, reference, and topic histories. It also connects authors and publications to the ICPSR studies they used. |
+| [`08_build_researcher_histories.py`](08_build_researcher_histories.py) | Builds publication, first coauthorship, reference, and topic histories. It also connects authors and publications to ICPSR studies. Use `--shared-data` with `--bibliography` to build those links from the shared CSV and the original publication years. |
 | [`09_normalize_citation_performance.py`](09_normalize_citation_performance.py) | Normalizes publication citation counts by publication year, type, field, and observed citation window. |
 | [`10_compute_author_data_coupling.py`](10_compute_author_data_coupling.py) | Finds researcher pairs with shared dataset use and calculates their index year and cumulative ADC. |
 | [`12_compute_dataset_covariates.py`](12_compute_dataset_covariates.py) | Calculates the age and popularity of shared datasets for supplementary use. |
-| [`13_prepare_model_inputs.py`](13_prepare_model_inputs.py) | Assembles the model inputs. It prepares the standard and complete five-year citation measures, topics, institutions, and other input tables. |
+| [`13_prepare_model_inputs.py`](13_prepare_model_inputs.py) | Assembles the model inputs. It prepares the standard and complete five-year citation measures, topics, institutions, and other input tables. Use `--shared-data` to build the PI lookup from the shared flags. |
 | [`14_compute_third_party_adjusted_adc.py`](14_compute_third_party_adjusted_adc.py) | Recalculates ADC for the robustness checks that address data use involving common third-party coauthors. |
 | [`15_run_hypothesis_models.py`](15_run_hypothesis_models.py) | Runs H1–H4 with the main and robustness specifications. It also supplies the observed-reference ABC adjustment. |
 | [`16_compare_model_specifications.py`](16_compare_model_specifications.py) | Compares estimates, sample sizes, and indirect associations across the five specifications. |

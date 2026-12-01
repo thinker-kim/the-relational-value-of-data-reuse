@@ -3,7 +3,7 @@
 The shared files let you recreate Figures 2–4. You can also use the shared
 author IDs to collect current OpenAlex publication records. Rebuilding the
 original analysis data and refitting the models requires additional historical
-inputs. See step 3 for the required materials.
+inputs. Step 3 shows how to build a new analysis from the shared data.
 
 ## 1. Recreate the figures
 
@@ -36,32 +36,52 @@ Use the same output folder to resume an interrupted run. The [exporter](../scrip
 saves publication years, authors, affiliations, references, and topics.
 Current OpenAlex records may differ from the records we used.
 
-## 3. Build variables and run the models
+## 3. Build a new analysis from the shared data
 
-The [variable guide](data_dictionary.md) links to the code for the outcomes,
-explanatory variables, moderators, and controls. To rebuild the original
-analysis data, obtain the ICPSR bibliography and study metadata, the original
-author matches and cohort records, the original PI mapping, the historical
-OpenAlex records and annual citation counts, and the saved matching files
-needed for historical model replay.
+After collecting and exporting the OpenAlex records in step 2, use the
+original ICPSR bibliography workbook for publication years. The histories
+stage reads the author, publication, and study links in the shared CSV. The
+prepare stage reads the PI flags in the same CSV.
 
-Once these inputs are ready in a separate run folder, follow these steps.
+```sh
+shared="$PWD/data/focal_research_data.csv"
+bibliography="/path/to/ICPSR_BIBLIOGRAPHY.xlsx"
 
-1. Run `foundation`, `filter`, and `export` to prepare the bibliography,
-   author list, and historical OpenAlex publication records.
-2. Run `histories`. Supply the annual citation records before running
-   `normalize`. Then run `adc` and `prepare` to build the model inputs.
-   Run `thirdparty` for the adjusted ADC measure. The `prefill` and
-   `citations` stages are available for building a new citation store.
-3. Run `bash scripts/run_pipeline.sh model --mode baseline` for H1–H4.
-   Use `abc`, `thirdparty`, `combined`, and `strict5` for the robustness models,
-   then use `compare` to summarize them.
-4. For the supplementary measurement checks, use the original saved ABC matches
-   and run `reconstruct --preflight`, `reconstruct`, `validate`, and `nested`.
+bash scripts/run_pipeline.sh histories --shared-data "$shared" --bibliography "$bibliography"
+bash scripts/run_pipeline.sh citations --max-requests 0
+bash scripts/run_pipeline.sh prefill
+ADC_ENABLE_LIVE_API=1 bash scripts/run_pipeline.sh citations
+bash scripts/run_pipeline.sh normalize
+bash scripts/run_pipeline.sh adc
+bash scripts/run_pipeline.sh prepare --shared-data "$shared"
+bash scripts/run_pipeline.sh model --mode baseline
+```
+
+The first citation command sets up the citation store without API calls.
+Prefill uses counts available in the exported records. The next citation
+command requests remaining annual counts from OpenAlex. Both OpenAlex
+collection stages require an API key for live requests.
+
+The model code builds the ADC=0 comparison pairs from the inputs for the new
+run. For robustness analyses, use `abc` for author bibliographic coupling,
+`thirdparty` for ADC adjusted for common third-party coauthors, `combined`
+for both adjustments, and `strict5` for complete five-year citation
+windows. Run the `thirdparty` preparation stage before fitting either
+`thirdparty` or `combined`. The `compare` stage summarizes the five models.
+See the [variable guide](data_dictionary.md) for the measures and their code.
+
+## Rerun the original analysis
+
+A new OpenAlex collection and newly matched comparison pairs can give different
+results. For the original analysis, use the historical ICPSR and OpenAlex
+inputs, original author matches and PI mapping, and saved matching files.
+The `foundation`, `filter`, and `export` stages prepare those inputs. Then run
+`histories`, `normalize`, `adc`, and `prepare` in that order, followed by the
+models. For the original supplementary measurement checks, use the saved ABC
+matches and run `reconstruct --preflight`, `reconstruct`, `validate`, and
+`nested`.
 
 The [CSV builder](../scripts/build_focal_research_data.py) creates the shared
-CSV from the original data. The [PI input builder](../scripts/build_focal_pi_model_input.py)
-turns the shared PI flags into a model input. Run either script with `--help`
-for the required files. The original code that matched authors and selected
-the researchers was unavailable. A full rerun of the original models
-has yet to be verified.
+CSV from the original data. The original code that matched authors and selected
+the researchers was unavailable. A full rerun of the original models has yet
+to be verified.

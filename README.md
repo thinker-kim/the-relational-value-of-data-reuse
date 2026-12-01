@@ -49,4 +49,4 @@ A versioned archive is planned on Zenodo. The DOI will be added once available.
 
 ## Contact
 
-[Hyowon Kim](mailto:hyowonkim@arizona.edu)
+`hyowonkim@arizona.edu`

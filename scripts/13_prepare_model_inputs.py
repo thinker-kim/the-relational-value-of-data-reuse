@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
 """Build v4.5-compatible inputs from rebuilt corpus; no legacy derived data used."""
+import argparse
+import subprocess
+import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from common import P,duck,q,log,dump
+ap = argparse.ArgumentParser(description=__doc__)
+ap.add_argument('--shared-data', type=Path, help='Read PI flags from the released CSV')
+args = ap.parse_args()
 r=P('staging/v45_inputs');r.mkdir(parents=True,exist_ok=True)
 c=duck(12,96)
 def src(x):return f'read_parquet({q(P(x))})'
@@ -28,9 +35,15 @@ c.execute(f'COPY ({top}) TO {q(r/"paper_topics.csv")} (HEADER,DELIMITER \',\')')
 inst=f'''SELECT authorid AS matched_authorid_row,STRING_AGG(DISTINCT institution_id,';' ORDER BY institution_id) institutionids_joined
  FROM {src('raw/openalex/parquet/institutions.parquet')} GROUP BY 1'''
 c.execute(f'COPY ({inst}) TO {q(r/"author_institutions.csv")} (HEADER,DELIMITER \',\')')
-# Existing PI mapping is the sole legacy covariate source.
-import os
-pi=P('inputs/pi/08_pi_author_study_release.parquet'); target=r/'08_pi_author_study_release.parquet'
-if target.is_symlink() and target.resolve()!=pi.resolve(): target.unlink()
-if not target.exists(): target.symlink_to(pi)
+target = r/'08_pi_author_study_release.parquet'
+if args.shared_data:
+    with TemporaryDirectory(dir=r) as temp:
+        lookup = Path(temp)/target.name
+        subprocess.run([sys.executable, str(Path(__file__).with_name('build_focal_pi_model_input.py')),
+                        str(args.shared_data), str(lookup)], check=True)
+        lookup.replace(target)
+else:
+    pi = P('inputs/pi/08_pi_author_study_release.parquet')
+    if target.is_symlink() and target.resolve()!=pi.resolve(): target.unlink()
+    if not target.exists(): target.symlink_to(pi)
 dump({'adapted':True,'citation_normalization':'observed 1-5yr, cohort normalization; differs from full-c5 original','institution':'new API all-time publications'},'manifests/v45_adapter.json')
