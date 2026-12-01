@@ -1,23 +1,37 @@
 # Focal research data
 
-[`focal_research_data.csv`](focal_research_data.csv) contains four record types.
-Filter by `record_type` before joining records.
+## What we share
 
-| Record type | One row per | Relevant columns |
-| --- | --- | --- |
-| `author` | Retained researcher | OpenAlex author ID, OpenAlex display name, and binary observed ICPSR PI experience |
-| `pi_study` | Researcher, ICPSR study, and recorded series | OpenAlex author ID, ICPSR study ID, and ICPSR series ID |
-| `author_publication` | Historical researcher–bibliography match | OpenAlex author ID, original ICPSR `REF_ID`, and resolved OpenAlex work ID |
-| `publication_study` | Historical bibliography–study link | Original ICPSR `REF_ID`, resolved OpenAlex work ID, and ICPSR study ID |
+[`focal_research_data.csv`](focal_research_data.csv) lists the 52,471 researchers
+in our study, their OpenAlex IDs and available names, and whether we found
+an ICPSR principal investigator (PI) record for them. It also lists the
+studies and series linked to those PI records, and the ICPSR bibliography
+entries and studies linked to the researchers' publications.
 
-Join the last two record types on `icpsr_ref_id`. This is the original
-`REF_ID` in the ICPSR publication data. Links come from the historical
-bibliography for the focal cohort. The work ID is blank when there is no
-unique DOI match. Blank names and series IDs indicate unavailable values in
-the historical sources. A PI flag of 0 indicates no observed PI match.
+## What to check at the original sources
+
+- For a researcher's full publication history or a publication's title and
+  DOI, look up its author ID or work ID in [OpenAlex](https://openalex.org/).
+- For the original publication record, use `icpsr_ref_id` to match the
+  `REF_ID` in the original ICPSR publication data. For study descriptions
+  and access, use `icpsr_study_id` in the [ICPSR catalog](https://www.icpsr.umich.edu/).
+  See the [ICPSR Bibliography](https://www.icpsr.umich.edu/sites/icpsr/find-data/citations)
+  and the [MICA data record](https://doi.org/10.3886/ICPSR38845.v1).
+
+## How to read the CSV
+
+| `record_type` | What each row shows |
+| --- | --- |
+| `author` | One researcher, with their OpenAlex ID, available name, and PI flag. |
+| `pi_study` | A study or series linked to the researcher's PI record. |
+| `author_publication` | An ICPSR publication entry matched to a researcher. |
+| `publication_study` | An ICPSR study linked to that publication entry. |
+
+Use `icpsr_ref_id` to connect `author_publication` and `publication_study`
+rows. A blank OpenAlex work ID means we could not match the entry to a
+single OpenAlex publication. Blank names and series IDs mean the information
+was unavailable in the historical sources. A PI flag of 0 means we found
+no PI match in the records used for this study.
 
 OpenAlex metadata are [CC0](https://help.openalex.org/data/licenses/).
-The [ICPSR Bibliography](https://www.icpsr.umich.edu/sites/icpsr/find-data/citations)
-supplies the publication–study links, and the
-[MICA study metadata](https://doi.org/10.5281/zenodo.8432666) supply series IDs.
-See the [repository README](../README.md) for the original data citation.
+Series IDs come from the [MICA study metadata](https://doi.org/10.5281/zenodo.8432666).
