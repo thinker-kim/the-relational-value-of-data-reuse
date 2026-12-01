@@ -12,11 +12,11 @@ the datasets they cite. We linked the publications and their authors to
 OpenAlex records for publication histories, affiliations, references,
 topics, and citations. We used these records to measure how much data
 researcher pairs used in common and to track later coauthorship and citation
-performance. The source study is [ICPSR 38845 v1](https://doi.org/10.3886/ICPSR38845.v1).
+performance. The source dataset is [ICPSR 38845 v1](https://doi.org/10.3886/ICPSR38845.v1).
 See the [MICA data paper](https://www.nature.com/articles/s41597-024-03303-2#Sec6)
 and the [study metadata download](https://doi.org/10.5281/zenodo.8432666).
 
-This repository provides the selected study data, summary results, and
+This repository provides selected data, summary results, and
 code to build the analysis variables and run the main and robustness
 analyses. See the [data guide](data/README.md) for what is included and
 where to find details in the original sources.
@@ -26,11 +26,11 @@ where to find details in the original sources.
 - **Source data.** We share selected data derived from ICPSR and OpenAlex
   records. To respect the original providers’ redistribution terms, we link
   to the source files and provide [code and instructions](docs/reproduction.md)
-  for building the study data.
+  for building the analysis data.
 - **Researcher-pair data.** The full researcher-pair files are large, so we
   share summary results and the [code used to construct the pairs and calculate
   the analysis variables](docs/data_dictionary.md). Recreating the original
-  pairs requires the input data and matching files used in the study.
+  pairs requires the original inputs and matching files.
 
 | Location | Contents |
 | --- | --- |

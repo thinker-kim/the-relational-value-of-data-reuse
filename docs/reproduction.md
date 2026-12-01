@@ -1,6 +1,6 @@
 # Follow the analysis
 
-## 1. Check the data and recreate the figures
+## 1. Recreate the figures
 
 Use Python 3.12. Run these commands from the repository folder.
 
@@ -15,9 +15,9 @@ The last command checks the shared data and results. It also recreates
 Figures 2–4 from the saved estimates. See the [data guide](../data/README.md) for the CSV
 and the [table and figure index](output_mapping.csv) for individual outputs.
 
-## 2. Collect publication histories using the shared author IDs
+## 2. Collect publication histories
 
-To collect the study researchers’ full publication histories from OpenAlex,
+To collect full publication histories for the authors in the shared CSV,
 set `OPENALEX_API_KEY` in your environment and run the following commands.
 
 ```sh
@@ -29,7 +29,7 @@ The [collector](../scripts/02_collect_openalex_works.py) reads the `author`
 rows in the shared CSV and uses their IDs to find publications in OpenAlex.
 Use the same output folder to resume an interrupted run. The [exporter](../scripts/04_export_openalex_metadata.py)
 saves publication years, authors, affiliations, references, and topics.
-Current OpenAlex records may differ from the records used in the study.
+Current OpenAlex records may differ from the records we used.
 
 ## 3. Build variables and run the models
 
@@ -42,7 +42,7 @@ matches and saved matching files.
 Once these inputs are ready in a separate run folder, follow these steps.
 
 1. Use `foundation`, `filter`, and `export` to prepare the bibliography,
-   study researchers, and original OpenAlex publication records.
+   author list, and original OpenAlex publication records.
 2. Run `histories`, `normalize`, `adc`, and `prepare` to build the model inputs.
    Run `thirdparty` for the adjusted ADC measure. The citation collection
    stages are `prefill` and `citations`.
@@ -56,5 +56,5 @@ The [CSV builder](../scripts/build_focal_research_data.py) creates the shared
 CSV from the original data. The [PI input builder](../scripts/build_focal_pi_model_input.py)
 turns the shared PI flags into a model input. Run either script with `--help`
 for the required files. The original code that matched authors and selected
-the study researchers was unavailable. A full rerun of the original models
+the researchers was unavailable. A full rerun of the original models
 has yet to be verified.
