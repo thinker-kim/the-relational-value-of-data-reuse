@@ -14,7 +14,7 @@ Stage authorized copies at the following paths inside the private `ADC_ROOT`.
 | `raw/openalex/incoming.sqlite` | Annual citation records and collection state |
 | `staging/zero_checkpoints_abc/` | Original ABC matched-zero checkpoints |
 
-The original matching and cohort construction code is unavailable in the supplied archives. The [foundation script](../scripts/01_prepare_icpsr_inputs.py) starts from those historical inputs. It uses `REF_ID`, `matched_sci_id`, `AUTHOR`, `AUTHOR_FIRST_LAST`, `matched_sci_name`, `DOI`, `YEAR_PUB`, and `STUD_NUMS` when creating the matched-bibliography intermediate. An ID-only projection has not been demonstrated to reproduce that output. Retain the original inputs locally. Candidate cohort and matching files were located outside the release checkout. The PI input and archived checkpoint were not found in the supplied analysis archives. See [source provenance](../docs/data_sources.md).
+The original matching and cohort construction code is unavailable in the supplied archives. The [foundation script](../scripts/01_prepare_icpsr_inputs.py) starts from those historical inputs. It uses `REF_ID`, `matched_sci_id`, `AUTHOR`, `AUTHOR_FIRST_LAST`, `matched_sci_name`, `DOI`, `YEAR_PUB`, and `STUD_NUMS` when creating the matched-bibliography intermediate. An ID-only projection has not been demonstrated to reproduce that output. Retain the original inputs locally. Candidate cohort and matching files were located outside the release checkout. The PI input and archived checkpoint were not found in the supplied analysis archives. OpenAlex supplies works, citations, topics, and affiliations. The original author match crosswalk has SciSciNet lineage. Its exact snapshot and original matching program were unavailable.
 
 ## Obtain the ICPSR study metadata
 
@@ -28,9 +28,4 @@ The released CSV matched the local analysis copy by SHA-256.
 
 The bibliography workbook `ICPSR_BIBLIOGRAPHY.xlsx` requires separate sourcing.
 The Zenodo ZIP does not contain that workbook. See the [ICPSR study record](https://doi.org/10.3886/ICPSR38845.v1)
-for the dataset and access information. The [filtered cohort CSV](../data/focal_openalex_author_ids.csv) contains only
-the 52,471 unique OpenAlex author IDs retained after profile filtering. The IDs were
-exported from the historical `staging/focal_authors.parquet` file and
-checked against the initial cohort. OpenAlex releases its data under
-[CC0](https://help.openalex.org/data/licenses/). To run the foundation stage,
-use the original cohort Parquet and author–publication crosswalk listed above.
+for the dataset and access information. See the [shared data dictionary](../data/README.md) for the retained author IDs and matched bibliography identifiers.

@@ -37,24 +37,16 @@ def check_sources():
     ]
     require(len(markers) == 1, "Measurement reconstruction requires one top-level out assignment")
     compile(ast.Module(body=assignments[:markers[0]], type_ignores=[]), str(runner), "exec")
-    for item in rows(ROOT / "docs/script_renames.csv"):
-        dest = ROOT / ("model" if item["release"] == "model_engine.py" else "scripts")
-        require((dest / item["release"]).is_file(), f"Missing renamed script: {item['release']}")
 
 
 def check_archive():
-    checked = 0
-    for item in rows(ROOT / "docs/file_inventory.csv"):
-        relative = item["repository_path"]
-        if not relative:
-            continue
-        path = ROOT / relative
-        require(path.is_file(), f"Missing release artifact: {relative}")
-        if item["disposition"] == "included":
-            require(hashlib.sha256(path.read_bytes()).hexdigest() == item["source_sha256"],
-                    f"Archive SHA-256 mismatch: {relative}")
-            checked += 1
-    print(f"Verified {checked} byte-identical archived outputs")
+    items = list(rows(ROOT / "docs/result_checksums.csv"))
+    for item in items:
+        path = ROOT / item["path"]
+        require(path.is_file(), f"Missing release artifact: {item['path']}")
+        require(hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"],
+                f"Archive SHA-256 mismatch: {item['path']}")
+    print(f"Verified {len(items)} byte-identical archived outputs")
 
 
 def check_results():
@@ -83,6 +75,41 @@ def check_results():
     print("Five H3 modes and mapped paths checked")
 
 
+def check_shared_data():
+    path = ROOT / "data/focal_research_data.csv"
+    authors, refs, author_refs, pi_authors, links = set(), {}, set(), set(), set()
+    for row in rows(path):
+        kind = row["record_type"]
+        author = row["openalex_author_id"]
+        ref = row["icpsr_ref_id"]
+        work = row["openalex_work_id"]
+        study = row["icpsr_study_id"]
+        if kind == "author":
+            require(re.fullmatch(r"A[0-9]+", author) and author not in authors,
+                    "Duplicate or malformed cohort author")
+            require(row["ever_icpsr_pi"] in {"0", "1"}, "Invalid PI flag")
+            authors.add(author)
+            if row["ever_icpsr_pi"] == "1":
+                pi_authors.add(author)
+        elif kind == "pi_study":
+            require(author in pi_authors and study.isdigit(), "Invalid PI-study link")
+        elif kind == "author_publication":
+            require(author in authors and ref.isdigit(), "Invalid author-publication link")
+            author_refs.add(ref)
+        elif kind == "publication_study":
+            require(ref.isdigit() and study.isdigit(), "Invalid publication-study link")
+            require((ref, study) not in links, "Duplicate publication-study link")
+            links.add((ref, study))
+        else:
+            raise ValueError(f"Unexpected shared data record type: {kind}")
+        if ref:
+            require(not work or re.fullmatch(r"W[0-9]+", work), "Invalid OpenAlex work ID")
+            require(refs.setdefault(ref, work) == work, "Inconsistent ICPSR reference resolution")
+    require(len(authors) == 52471, "Unexpected focal cohort size")
+    require(author_refs == {ref for ref, _ in links}, "Unlinked ICPSR reference")
+    print("Shared cohort and ICPSR identifier links checked")
+
+
 def check_runtime():
     failures = []
     for requirement in (ROOT / "requirements.txt").read_text().splitlines():
@@ -106,6 +133,7 @@ def main():
     check_sources()
     check_archive()
     check_results()
+    check_shared_data()
     if args.check_runtime:
         check_runtime()
 

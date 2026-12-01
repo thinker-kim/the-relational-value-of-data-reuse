@@ -32,4 +32,37 @@ To render the workspace's statistical figure layouts from the saved CSVs, run:
 python scripts/render_manuscript_figures.py results --output /path/to/rendered-figures
 ```
 
-The archived Slurm launchers requested 224 GB of RAM for the finish and validation jobs. This is the requested allocation. Their original scripts, environment, and paths were reviewed as provenance. The historical finish launcher ran local prefill and citation QC before live completion, then normalization, model-input adaptation, and model jobs. Its prefill command passed no explicit first trusted year, and the runtime date for that invocation has not been independently established.
+The historical finish jobs requested 224 GB of RAM. Peak usage and the
+effective historical citation prefill cutoff are unavailable.
+
+## Run from the shared package
+
+```sh
+bash scripts/run_pipeline.sh verify
+python scripts/render_manuscript_figures.py results --output /path/to/figures
+```
+
+## Rebuild the shared dataset from historical inputs
+
+```sh
+python scripts/build_focal_research_data.py \
+  /private/staging/focal_authors.parquet \
+  /private/staging/openalex_unique_work_payloads.parquet \
+  /private/staging/pi_existing.parquet \
+  /private/inputs/icpsr/ICPSR_STUDIES.csv /path/to/focal_research_data.csv \
+  --bibliography-matches /private/staging/focal_bibliography_matches.parquet \
+  --bibliography-studies /private/staging/bib_ref_study.parquet
+```
+
+For a model-only replay restricted to the focal cohort, generate the PI lookup:
+
+```sh
+python scripts/build_focal_pi_model_input.py data/focal_research_data.csv \
+  /private/staging/v45_inputs/08_pi_author_study_release.parquet
+```
+
+The historical matching and cohort-construction programs were unavailable.
+The published CSV supplies the historical matched identifiers, including ICPSR
+`REF_ID`. Complete model refitting also needs the archived OpenAlex inputs,
+the original analytical staging files, and the matching checkpoints relevant
+to the requested specification. The full model replay remains unverified.

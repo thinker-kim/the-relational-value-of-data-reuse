@@ -12,16 +12,18 @@ import pyarrow.parquet as pq
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("flags_csv", type=Path, help="Released focal_pi_experience.csv")
+    parser.add_argument("focal_data_csv", type=Path, help="Released focal_research_data.csv")
     parser.add_argument("output", type=Path, help="New model-ready PI lookup Parquet")
     args = parser.parse_args()
 
-    with args.flags_csv.open(newline="", encoding="utf-8") as handle:
+    with args.focal_data_csv.open(newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
-        if reader.fieldnames != ["openalex_author_id", "ever_icpsr_pi"]:
+        if not {"record_type", "openalex_author_id", "ever_icpsr_pi"} <= set(reader.fieldnames or []):
             parser.error("Expected the author ID and binary PI flag columns.")
         flags = {}
         for row in reader:
+            if row["record_type"] != "author":
+                continue
             author = row["openalex_author_id"]
             flag = row["ever_icpsr_pi"]
             if not author or not re.fullmatch(r"A[0-9]+", author) or author in flags:

@@ -1,3 +1,0 @@
-source_archive,archive_member,bytes,sha256,rows,schema
-robustness.zip,thirdparty_adc_by_pair.parquet,213109621,a028c788c7aa8650b6a99bdd8e5a55435eaa35e51960acdc784398f4c9969389,24263256,author1_id: string | author2_id: string | index_year: int32 | original_adc: int64 | reconstructed_original_adc: int64 | adjusted_adc: int64 | observed_lower_bound: int64 | unknown_evidence_pairs: int64 | clean_evidence_pairs: int64
-robustness.zip,thirdparty_study_contribution.parquet,235969516,8d9aac98220f37461dc78bdc199791b709c61e0acf6e09bb70db94b64c7de0d3,37746527,study_id: string | a: string | b: string | t: int32 | original_n_a: int64 | original_n_b: int64 | original_score: int64 | n_clean_a: int64 | n_clean_b: int64 | unknown_pairs: double | clean_pairs: double | score: int64
