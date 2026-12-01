@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Fresh OpenAlex works -> page-wise compressed Parquet, using verified authors parquet only.
+"""Fresh OpenAlex works -> page-wise compressed Parquet, using the released cohort CSV or historical author profiles.
 Does NOT use the former records.sqlite, its progress, or the earlier migration manifest.
 One page is atomically saved before checkpoint; on restart orphaned complete pages are replayed.
 """
 import argparse
+import csv
 import json
 import os
 import random
+import re
 import sqlite3
 import sys
 import time
@@ -19,6 +21,7 @@ import requests
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--root', default=os.environ.get('ADC_ROOT', str(Path(__file__).resolve().parents[1])))
+ap.add_argument('--cohort-csv', type=Path, help='Released focal_research_data.csv')
 ap.add_argument('--rate', type=float, default=2.5)
 ap.add_argument('--max-authors', type=int, default=0, help='Pilot: first N authors; resumes in main run')
 args = ap.parse_args()
@@ -29,20 +32,34 @@ out = root / 'raw/openalex/parquet_store/fresh_works'
 out.mkdir(parents=True, exist_ok=True)
 db_path = root / 'raw/openalex/parquet_store/fresh_works_progress.sqlite'
 
-con = duckdb.connect(':memory:')
-try:
-    stats = con.execute('''SELECT COUNT(*), COUNT(DISTINCT id),
-        COUNT(*) FILTER (WHERE status='done' AND payload IS NOT NULL),
-        COUNT(*) FILTER (WHERE status='not_found')
-        FROM read_parquet(?)''', [auth_glob]).fetchone()
-    assert stats == (53971, 53971, 52471, 1500), f'Unexpected author archive counts: {stats}'
-    aids = [r[0] for r in con.execute('''SELECT id FROM read_parquet(?)
-          WHERE status='done' AND payload IS NOT NULL ORDER BY id''',[auth_glob]).fetchall()]
-finally:
-    con.close()
+if args.cohort_csv:
+    with args.cohort_csv.open(newline='', encoding='utf-8') as handle:
+        reader = csv.DictReader(handle)
+        if not {'record_type', 'openalex_author_id'} <= set(reader.fieldnames or []):
+            ap.error('Expected record_type and openalex_author_id in the released CSV.')
+        aids = [row['openalex_author_id'] for row in reader if row['record_type'] == 'author']
+    if any(not value or not re.fullmatch(r'A[0-9]+', value) for value in aids):
+        ap.error('The cohort contains an invalid OpenAlex author ID.')
+    if len(aids) != 52471 or len(set(aids)) != 52471:
+        ap.error('Expected exactly 52,471 unique authors in the released cohort.')
+    aids.sort()
+    print(f'Released cohort validated: {len(aids):,} authors', flush=True)
+else:
+    con = duckdb.connect(':memory:')
+    try:
+        stats = con.execute('''SELECT COUNT(*), COUNT(DISTINCT id),
+            COUNT(*) FILTER (WHERE status='done' AND payload IS NOT NULL),
+            COUNT(*) FILTER (WHERE status='not_found')
+            FROM read_parquet(?)''', [auth_glob]).fetchone()
+        assert stats == (53971, 53971, 52471, 1500), f'Unexpected author archive counts: {stats}'
+        aids = [r[0] for r in con.execute('''SELECT id FROM read_parquet(?)
+              WHERE status='done' AND payload IS NOT NULL ORDER BY id''',[auth_glob]).fetchall()]
+    finally:
+        con.close()
+    print(f'Historical author archive validated: {stats}', flush=True)
 if args.max_authors:
     aids = aids[:args.max_authors]
-print(f'Author parquet validated: {stats}; target authors this run={len(aids):,}', flush=True)
+print(f'Target authors this run: {len(aids):,}', flush=True)
 
 key = os.environ.get('OPENALEX_API_KEY', '')
 if not key:

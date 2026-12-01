@@ -2,7 +2,7 @@
 """Export all OpenAlex Works JSON pages to the legacy analysis Parquet schema.
 
 No re-collection. Works pages and checkpoints are treated as immutable inputs.
-Preflight compiles ALL six export queries before writing any output.
+Preflight compiles all requested export queries before writing any output.
 """
 import os
 from pathlib import Path
@@ -66,7 +66,8 @@ SELECT id, payload, updated,
 FROM read_parquet({q(unique)})''')
 
 auth = root / 'raw/openalex/parquet_store/authors'
-if not any(auth.glob('*.parquet')):
+skip_profiles = os.environ.get('ADC_EXPORT_SKIP_AUTHOR_PROFILES') == '1'
+if not skip_profiles and not any(auth.glob('*.parquet')):
     raise RuntimeError('Author profiles Parquet is missing')
 
 # Explicit aliases for reserved or potentially ambiguous names, e.g. year, type.
@@ -124,7 +125,10 @@ queries = {
     WHERE status='done' AND payload IS NOT NULL''',
 }
 
-print('PREFLIGHT: compiling all 6 export SQL queries', flush=True)
+if skip_profiles:
+    queries.pop('authors')
+
+print(f'PREFLIGHT: compiling {len(queries)} export SQL queries', flush=True)
 for name, sql in queries.items():
     d.execute('EXPLAIN ' + sql).fetchall()
     print('  SQL OK:', name, flush=True)

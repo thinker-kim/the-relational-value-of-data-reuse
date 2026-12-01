@@ -11,10 +11,34 @@ bash scripts/run_pipeline.sh verify
 
 The verifier works without scientific Python packages. Use `--check-runtime` to import the required libraries and report their versions. For data processing, source an edited copy of `config.example.env`, provide the source data and historical inputs available to you, then run individual stages. The launcher links the code and engine into the private run directory, and historical results in this repository remain available for comparison.
 
+## Collect publication histories using the shared author IDs
+
+The shared CSV identifies the study cohort and its ICPSR-linked papers. To
+collect the broader publication history available in OpenAlex for those
+authors, use the [Works collector](../scripts/02_collect_openalex_works.py).
+It reads the `author` rows, queries OpenAlex by author ID, and saves
+paginated results that can be resumed. Use a separate run directory for a
+fresh collection and set `OPENALEX_API_KEY` before running these commands.
+
+```sh
+export ADC_ROOT=/path/to/new-run
+ADC_ENABLE_LIVE_API=1 bash scripts/run_pipeline.sh works --cohort-csv "$PWD/data/focal_research_data.csv"
+ADC_EXPORT_SKIP_AUTHOR_PROFILES=1 bash scripts/run_pipeline.sh export
+```
+
+The [metadata exporter](../scripts/04_export_openalex_metadata.py) deduplicates
+the collected Works and extracts publication years, authorships, affiliations,
+references, and topics. The [variable construction code](data_dictionary.md)
+uses these records for coauthorship and mutual coauthors, publication counts,
+career age, institutional overlap, ABC, and topical similarity. Citation
+outcomes also need annual citation data. ADC additionally uses ICPSR
+publication–study evidence. A current OpenAlex collection can differ from
+the historical snapshot used for the paper.
+
 ## Execution order from source dependencies
 
 1. Run `foundation` after staging the original workbook, CSV, cohort, crosswalk, and PI file. The supplied code starts after earlier author-profile acquisition and matching.
-2. Stage the historical author profiles, Works pages, and their collection checkpoints. Run `filter`, then `export` once the Works collection is complete. To attempt new Works collection, run `ADC_ENABLE_LIVE_API=1 bash scripts/run_pipeline.sh works` before filtering. The collector checks original profile counts. Fresh API calls are not equivalent to original snapshots. Rerun the collector against the same private root to resume.
+2. Stage the historical author profiles, Works pages, and their collection checkpoints. Run `filter`, then `export` once the Works collection is complete. For fresh Works collection from the released cohort, use the commands above.
 3. Stage the annual citation store. To reconstruct annual counts, the `citations` stage can initialize the database with `--max-requests 0`, followed by `prefill` and opt-in live `citations` as needed. Check the original prefill cutoff before exact replay. `citation-qc` checks coverage. Never substitute fresh data for the historical analysis archive without recording the difference.
 4. Run `histories`, `normalize`, `adc`, and then `describe` or `covariates` as needed. Run `prepare` for model-ready inputs and `thirdparty` for the third-party exposure artifacts.
 5. Run `bash scripts/run_pipeline.sh model --mode MODE` for each of `baseline abc thirdparty combined strict5`, then `compare`. Each mode writes to `results/MODE/` in the private run directory. The default positive input comes from `prepare`. The third-party and combined modes additionally require the adjustment Parquet from `thirdparty`. ABC and combined require observed-reference histories from `histories`. The runner also accepts `--positive-file`.

@@ -5,9 +5,8 @@
 [`focal_research_data.csv`](focal_research_data.csv) covers the 52,471 researchers
 in our study who authored publications citing ICPSR datasets. For each
 researcher, we share their OpenAlex author ID, name when available, and
-whether we found a record of them serving as a principal investigator (PI)
-for an ICPSR study. We also share the study and series IDs for those PI
-records. For publications that cite ICPSR datasets, we provide the original
+whether they were listed as a principal investigator (PI) for an ICPSR
+study, along with the associated study and series IDs where available. For publications that cite ICPSR datasets, we provide the original
 ICPSR publication ID (`REF_ID`), the OpenAlex work ID when matched, and the
 IDs of the ICPSR datasets cited.
 
@@ -22,6 +21,7 @@ IDs of the ICPSR datasets cited.
   look up the study number in the [ICPSR catalog](https://www.icpsr.umich.edu/).
 - **OpenAlex publication history.** To look up a researcher's broader
   publication history, use their author ID in [OpenAlex](https://openalex.org/).
+  For all authors, see the [collection code and how the histories are used](../docs/reproduction.md#collect-publication-histories-using-the-shared-author-ids).
 
 The [MICA data record](https://doi.org/10.3886/ICPSR38845.v1) describes the
 source data. The study metadata CSV used in our analysis is also available
