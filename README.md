@@ -1,6 +1,6 @@
-# Author Data Coupling
+# The Relational Value of Data Reuse: How Author Data Coupling Is Associated with Coauthorship and Citation Performance
 
-Replication materials accompanying *The Relational Value of Data Reuse: How Author Data Coupling Is Associated with Coauthorship and Citation Performance* (Hyowon Kim and Sarah Bratt). ADC measures the strength of a pair's shared dataset use. The primary models relate cumulative ADC to first coauthorship and citation performance.
+Replication materials for the manuscript by Hyowon Kim and Sarah Bratt. ADC measures the strength of a pair's shared dataset use. The primary models relate cumulative ADC to first coauthorship and citation performance.
 
 - [Reproduction and runtime prerequisites](docs/reproduction.md)
 - [Input paths and access](inputs/README.md), [source provenance](docs/data_sources.md), and [variable dictionary](docs/data_dictionary.md)

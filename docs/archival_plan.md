@@ -12,4 +12,4 @@ Data sources and access procedures are documented in the replication repository 
 
 JASIST expects data sharing and requires a Data Availability Statement for all submissions. Wiley's policy for journals that expect sharing asks authors to identify the repository and cite shared data, or explain why data are unavailable. See the [JASIST author guidelines](https://asistdl.onlinelibrary.wiley.com/hub/journal/23301643/homepage/forauthors) and [Wiley data sharing policy](https://authors.wiley.com/author-resources/Journal-Authors/open-access/data-sharing-citation/data-sharing-policy.html).
 
-Proposed GitHub destination after approval: `https://github.com/<owner>/author-data-coupling`.
+GitHub repository for author review: `https://github.com/thinker-kim/the-relational-value-of-data-reuse`.
