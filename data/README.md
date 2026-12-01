@@ -12,20 +12,23 @@ IDs of the ICPSR datasets cited.
 
 ## What to check at the original sources
 
-- **ICPSR publication details.** In the original ICPSR publication data used
-  for this study, match `icpsr_ref_id` from our CSV to `REF_ID`. Check that
-  original record for the publication's title, DOI, and other details.
-- **ICPSR study details.** In the original ICPSR study metadata used for this
-  study, match `icpsr_study_id` to `STUDY`. Check that record for the study
-  description and other study details. For download and access conditions,
-  look up the study number in the [ICPSR catalog](https://www.icpsr.umich.edu/).
+- **ICPSR publication details.** Open the `Bib` sheet in the
+  `ICPSR_BIBLIOGRAPHY.xlsx` workbook used in this study. Match
+  `icpsr_ref_id` from our CSV to `REF_ID` in that sheet. The matching row
+  contains the publication title (`TITLE`), DOI (`DOI`), and the linked
+  study numbers (`STUD_NUMS`).
+- **ICPSR study details.** Open `data_transform/ICPSR_STUDIES.csv` in the
+  MICA v1.0 release. Match `icpsr_study_id` from our CSV to `STUDY`.
+  The matching row contains the study name (`NAME`), description
+  (`DESCRIPTION`), series title (`SERIES_TITLE`), and access terms
+  (`TERMS`). Check the [ICPSR catalog](https://www.icpsr.umich.edu/) for
+  current download and access conditions.
 - **OpenAlex publication history.** To look up a researcher's broader
   publication history, use their author ID in [OpenAlex](https://openalex.org/).
   For all authors, see the [collection code and how the histories are used](../docs/reproduction.md#collect-publication-histories-using-the-shared-author-ids).
 
 The [MICA data record](https://doi.org/10.3886/ICPSR38845.v1) describes the
-source data. The study metadata CSV used in our analysis is also available
-from the [MICA v1.0 release](https://doi.org/10.5281/zenodo.8432666).
+source data. The study metadata CSV is in the [MICA v1.0 release](https://doi.org/10.5281/zenodo.8432666). The bibliography workbook was obtained separately.
 
 ## How to read the CSV
 
