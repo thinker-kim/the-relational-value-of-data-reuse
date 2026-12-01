@@ -46,3 +46,7 @@ data and recreate Figures 2–4.
 - [Manuscript table and figure index](docs/output_mapping.csv)
 
 A versioned archive is planned on Zenodo. The DOI will be added once available.
+
+## Contact
+
+[Hyowon Kim](mailto:hyowonkim@arizona.edu)
