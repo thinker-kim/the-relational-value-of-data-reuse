@@ -2,11 +2,14 @@
 
 ## What we share
 
-[`focal_research_data.csv`](focal_research_data.csv) lists the 52,471 researchers
-in our study, their OpenAlex IDs and available names, and whether we found
-an ICPSR principal investigator (PI) record for them. It also lists the
-studies and series linked to those PI records, and the ICPSR bibliography
-entries and studies linked to the researchers' publications.
+[`focal_research_data.csv`](focal_research_data.csv) covers the 52,471 researchers
+in our study who authored publications citing ICPSR datasets. For each
+researcher, we share their OpenAlex author ID, name when available, and
+whether we found a record of them serving as a principal investigator (PI)
+for an ICPSR study. We also share the study and series IDs for those PI
+records. For publications that cite ICPSR datasets, we provide the original
+ICPSR publication ID (`REF_ID`), the OpenAlex work ID when matched, and the
+IDs of the ICPSR datasets cited.
 
 ## What to check at the original sources
 
