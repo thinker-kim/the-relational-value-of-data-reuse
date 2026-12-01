@@ -6,7 +6,6 @@ import csv
 import hashlib
 import importlib
 import importlib.metadata
-import json
 import math
 import re
 from pathlib import Path
@@ -76,16 +75,11 @@ def check_results():
         shares.append(100 * effect / float(h3["total_c"]))
     require(f"{min(shares):.2f}" == "0.35" and f"{max(shares):.2f}" == "0.89",
             "Unexpected manuscript H3 range")
-    with (ROOT / "manifests/historical/focal_profile_filter.json").open() as handle:
-        focal = json.load(handle)
-    require((focal["original"], focal["final_focal"]) == (53971, 52471), "Unexpected focal flow")
-    with (ROOT / "manifests/historical/adc_qc.json").open() as handle:
-        require(json.load(handle)["positive_dyads"] == 24263256, "Unexpected positive dyad count")
     for row in rows(ROOT / "docs/output_mapping.csv"):
         for relative in row["archived_sources"].split("|"):
             if relative:
                 require((ROOT / relative).is_file(), f"Missing mapped output: {relative}")
-    print("Five H3 modes, focal flow, positive dyad count, and mapped paths checked")
+    print("Five H3 modes and mapped paths checked")
 
 
 def check_runtime():

@@ -16,12 +16,8 @@ The [manuscript output map](docs/output_mapping.csv) locates the source files fo
 
 The original ICPSR administrative data come from the MICA project, described by [Hemphill et al. (2024)](https://www.nature.com/articles/s41597-024-03303-2#Sec6) and archived as [ICPSR 38845, version 1](https://doi.org/10.3886/ICPSR38845.v1). The [input guide](inputs/README.md) links to the byte-identical public Zenodo copy of the study metadata CSV and lists the other historical inputs.
 
-## Why the repository shares aggregate results
+## Data sharing
 
-These outputs let readers check the reported estimates, sample counts, and figure inputs without redistributing the underlying records. The original ICPSR files, raw OpenAlex downloads, and author-level matching records are held separately. The matching records link researcher identifiers to publications and source metadata, and their redistribution terms have not been established. The [input guide](inputs/README.md#obtain-the-icpsr-study-metadata) provides a direct source link and checksum for the exact public copy of the ICPSR study metadata. The researcher cohort IDs, full researcher-pair tables and large intermediate files are also held separately because they are large and can contain researcher, publication, or study identifiers. See the [source and access notes](docs/data_sources.md) and [withheld artifact inventory](docs/withheld_artifacts.csv). The [historical quality checks](manifests/historical/) document processing counts and coverage.
-
-The included code and saved results support inspection of the reported findings and regeneration of statistical figures. Rebuilding the analytic samples and refitting the models requires the historical inputs and original ABC matching checkpoints listed in the [input guide](inputs/README.md). See the [reproduction instructions](docs/reproduction.md), [citation metadata](CITATION.cff), and [license status](LICENSE).
-
-Additional documentation includes the [variable dictionary](docs/data_dictionary.md), [model definitions](docs/measurement_and_models.md), [file inventory](docs/file_inventory.csv), [script renames](docs/script_renames.csv), [changelog](docs/CHANGELOG.md), and [validation record](docs/validation.md).
+The source data are subject to their providers' redistribution terms. The author-matching records and researcher identifiers are retained separately because permission to redistribute them has not been established. This package shares only aggregate analysis outputs: sample sizes, summary statistics, model estimates, and the values used to generate figures. See the [input guide](inputs/README.md) for source access and the [reproduction guide](docs/reproduction.md) for the inputs needed to refit the models.
 
 A versioned archival release of this replication package on Zenodo is planned in the near future. The DOI will be added once the archive is available.

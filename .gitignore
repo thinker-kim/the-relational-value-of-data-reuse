@@ -18,7 +18,6 @@ robustness/
 /inputs/**
 !/inputs/README.md
 /manifests/*
-!/manifests/historical/
 /manifests/.*
 
 # Local snapshots and runtime markers from the original project
