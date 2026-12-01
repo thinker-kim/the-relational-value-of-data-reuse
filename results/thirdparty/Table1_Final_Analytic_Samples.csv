@@ -1,6 +1,0 @@
-Hypothesis,Hypothesis summary,Outcome,No-coauthorship restriction,Additional eligibility,Dyads (N),Unique authors
-H1,Stronger ADC is associated with a higher likelihood of subsequent first direct coauthorship.,"First direct coauthorship, T+3:T+7",No direct coauthorship through T+2,Complete cases,"26,753,165","49,405"
-H2,Stronger ADC is associated with higher subsequent mean citation performance.,"Mean citation performance, T+3:T+7",No direct coauthorship through T+2,Observed citation outcome; complete cases,"22,604,582","44,446"
-H3,Subsequent first direct coauthorship partly accounts for the association between ADC and subsequent mean citation performance.,"Mean citation performance, T+3:T+7",No direct coauthorship through T+2,Observed citation outcome; complete cases,"22,604,582","44,446"
-H4a,The positive association between ADC and subsequent first direct coauthorship is stronger as prior mutual coauthors increase.,"First direct coauthorship, T+3:T+7",No direct coauthorship through T+2,Same as H1,"26,753,165","49,405"
-H4b,The positive association between ADC and subsequent mean citation performance is stronger as prior mutual coauthors increase.,"Mean citation performance, T+3:T+7",No direct coauthorship through T+2,Same as H2,"22,604,582","44,446"

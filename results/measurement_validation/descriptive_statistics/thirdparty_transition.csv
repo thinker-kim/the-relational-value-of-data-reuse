@@ -1,5 +1,0 @@
-adc_origin,n,original_adc_mean,adjusted_adc_mean,n_with_unknown_evidence,n_unchanged,n_reduced
-adjusted_positive,19932921,1.677401370326005,1.665685425633303,319286,19824273,108648
-adjusted_to_zero,345463,1.833053033175767,0.0,0,0,345463
-adjusted_unknown,296142,1.501917998797874,,296142,0,0
-original_matched_zero,19438126,0.0,0.0,0,19438126,0

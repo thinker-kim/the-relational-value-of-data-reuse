@@ -64,11 +64,12 @@ def check_results():
     }
     shares = []
     for mode in MODES:
-        folder = ROOT / "results" / mode
-        h3, = rows(folder / "19_h3_indirect_association.csv")
-        for field in ("n", "a_path", "b_path", "total_c", "indirect_a_times_b"):
-            require(math.isclose(float(h3[field]), float(comparison[mode][field]), rel_tol=1e-10),
-                    f"Comparison mismatch: {mode} {field}")
+        h3 = comparison[mode]
+        if mode == "baseline":
+            baseline, = rows(ROOT / "results/baseline/19_h3_indirect_association.csv")
+            for field in ("n", "a_path", "b_path", "total_c", "indirect_a_times_b"):
+                require(math.isclose(float(baseline[field]), float(h3[field]), rel_tol=1e-10),
+                        f"Baseline comparison mismatch: {field}")
         effect = float(h3["indirect_a_times_b"])
         require(math.isclose(effect, float(h3["a_path"]) * float(h3["b_path"]), rel_tol=1e-10),
                 f"H3 product mismatch: {mode}")
