@@ -7,7 +7,7 @@ likelihood of first coauthorship and higher citation performance.
 
 | Location | Contents |
 | --- | --- |
-| [`data/`](data/) | One CSV for 52,471 researchers, observed OpenAlex affiliations, PI records, and ICPSR publication and study links keyed by the original `REF_ID`. |
+| [`data/`](data/) | One CSV for 52,471 researchers, researcher affiliations, PI records, and ICPSR publication and study links keyed by the original `REF_ID`. |
 | [`scripts/`](scripts/) · [`model/`](model/) | Collection, variable construction, and the shared model engine. The model runner fits `baseline`, `abc`, `thirdparty`, `combined`, and `strict5`. |
 | [`results/`](results/) | Selected aggregate CSVs supporting the manuscript and supplement. |
 | [`docs/`](docs/) | Execution instructions, variable definitions, and the table and figure index. |
