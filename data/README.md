@@ -10,13 +10,19 @@ entries and studies linked to the researchers' publications.
 
 ## What to check at the original sources
 
-- For a researcher's full publication history or a publication's title and
-  DOI, look up its author ID or work ID in [OpenAlex](https://openalex.org/).
-- For the original publication record, use `icpsr_ref_id` to match the
-  `REF_ID` in the original ICPSR publication data. For study descriptions
-  and access, use `icpsr_study_id` in the [ICPSR catalog](https://www.icpsr.umich.edu/).
-  See the [ICPSR Bibliography](https://www.icpsr.umich.edu/sites/icpsr/find-data/citations)
-  and the [MICA data record](https://doi.org/10.3886/ICPSR38845.v1).
+- **ICPSR publication details.** In the original ICPSR publication data used
+  for this study, match `icpsr_ref_id` from our CSV to `REF_ID`. Check that
+  original record for the publication's title, DOI, and other details.
+- **ICPSR study details.** In the original ICPSR study metadata used for this
+  study, match `icpsr_study_id` to `STUDY`. Check that record for the study
+  description and other study details. For download and access conditions,
+  look up the study number in the [ICPSR catalog](https://www.icpsr.umich.edu/).
+- **OpenAlex publication history.** To look up a researcher's broader
+  publication history, use their author ID in [OpenAlex](https://openalex.org/).
+
+The [MICA data record](https://doi.org/10.3886/ICPSR38845.v1) describes the
+source data. The study metadata CSV used in our analysis is also available
+from the [MICA v1.0 release](https://doi.org/10.5281/zenodo.8432666).
 
 ## How to read the CSV
 
