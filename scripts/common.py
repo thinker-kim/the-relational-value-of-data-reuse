@@ -1,6 +1,6 @@
 from pathlib import Path
 import os, sqlite3, json, time
-ROOT=Path(os.getenv('ADC_ROOT',str(Path(__file__).resolve().parents[1])))
+ROOT=Path(os.getenv('ADC_ROOT',str(Path(__file__).resolve().parents[1]))).resolve()
 def P(path): return ROOT/path
 def conn_db(name):
  p=P('raw/openalex/'+name);p.parent.mkdir(parents=True,exist_ok=True)
