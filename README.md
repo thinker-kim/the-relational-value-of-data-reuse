@@ -14,7 +14,7 @@ The [manuscript output map](docs/output_mapping.csv) locates the source files fo
 
 ## Folder structure
 
-- [`data/`](data/) contains the identifier-only focal cohort CSV.
+- [`data/`](data/) contains the focal cohort IDs, OpenAlex display names, observed ICPSR PI flags, matched OpenAlex work IDs, and publication–study links.
 - [`scripts/`](scripts/) contains numbered data construction and analysis scripts, plus figure and cohort export utilities.
 - [`model/`](model/) contains the shared model engine.
 - [`results/`](results/) contains the selected aggregate CSVs, grouped by model specification, cross-model comparison, and measurement validation.
@@ -23,7 +23,7 @@ The [manuscript output map](docs/output_mapping.csv) locates the source files fo
 
 ## Data construction code
 
-The [data construction guide](docs/data_build.md) links the cohort, citation, ADC, and model-input scripts to their inputs and outputs. It also gives commands to verify the shared results and regenerate figures without accessing the raw source data.
+The [data construction guide](docs/data_build.md) links the cohort, citation, ADC, and model-input scripts to their inputs and outputs. The [variable-to-code crosswalk](docs/data_dictionary.md#where-the-variables-are-constructed) lists the outcomes, explanatory variables, moderators, and controls. The guide also gives commands to verify the shared results and regenerate figures without accessing the raw source data.
 
 ## Original data and access
 
@@ -31,6 +31,6 @@ The original ICPSR administrative data come from the MICA project, described by 
 
 ## Data sharing
 
-We share selected aggregate CSVs that support the manuscript and supplement, along with a [one-column list of 52,471 unique OpenAlex author IDs](data/focal_openalex_author_ids.csv). The IDs identify the researcher cohort retained after OpenAlex profile filtering. Original third-party files and author–publication matching records are retained separately because of redistribution restrictions or unresolved permissions. See the [input guide](inputs/README.md) for source access and the [reproduction guide](docs/reproduction.md) for the inputs needed to refit the models.
+We share selected aggregate CSVs that support the manuscript and supplement, along with a [one-column list of 52,471 unique OpenAlex author IDs](data/focal_openalex_author_ids.csv). The IDs identify the researcher cohort retained after OpenAlex profile filtering. We also share selected [author metadata](data/README.md) for this cohort, including OpenAlex display names and a binary indicator of matched ICPSR PI experience and the corresponding observed study and series IDs. The work ID list and two-column publication–study table describe the historical bibliography links. Original third-party files and author–publication matching records are retained separately because of redistribution restrictions or unresolved permissions. See the [input guide](inputs/README.md) for source access and the [reproduction guide](docs/reproduction.md) for the inputs needed to refit the models.
 
 A versioned archival release of this replication package on Zenodo is planned in the near future. The DOI will be added once the archive is available.

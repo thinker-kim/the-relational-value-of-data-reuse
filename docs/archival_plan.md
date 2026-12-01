@@ -6,7 +6,7 @@ Confirm licensing, data rights, final manuscript mapping, and the publication de
 
 ## Data Availability Statement for use after release
 
-Data sources and access procedures are documented in the replication repository ([verified repository URL]). The repository provides analysis code, aggregate results for the main and supplementary analyses, and OpenAlex author IDs for the researcher cohort retained after OpenAlex profile filtering. Original third-party datasets, full researcher-pair tables, and large intermediate files are held separately. The repository documents their construction and the historical snapshots and matching checkpoints needed for exact reproduction. A versioned archive on Zenodo is planned, and its DOI will be added once available.
+Data sources and access procedures are documented in the replication repository ([verified repository URL]). The repository provides analysis code, aggregate results for the main and supplementary analyses, and selected metadata for the researcher cohort retained after OpenAlex profile filtering, including OpenAlex author IDs and display names, matched work IDs, publication–study links, and an indicator of observed ICPSR PI experience. Original third-party datasets, full researcher-pair tables, and large intermediate files are held separately. The repository documents their construction and the historical snapshots and matching checkpoints needed for exact reproduction. A versioned archive on Zenodo is planned, and its DOI will be added once available.
 
 ## Journal policy
 
