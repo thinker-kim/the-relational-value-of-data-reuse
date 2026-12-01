@@ -21,6 +21,16 @@ code to build the analysis variables and run the main and robustness
 analyses. See the [data guide](data/README.md) for what is included and
 where to find details in the original sources.
 
+## Why we share selected data
+
+- The shared files were built from ICPSR and OpenAlex records. We link to
+  the original sources and provide [code and instructions](docs/reproduction.md)
+  showing how we processed the records and built the study data.
+- The full researcher-pair files are large. We provide the
+  [code that builds those files and calculates the analysis variables](docs/data_dictionary.md),
+  along with summary results for the paper. Rebuilding the original
+  researcher-pair files requires the historical inputs and matching files.
+
 | Location | Contents |
 | --- | --- |
 | [`data/`](data/) | One CSV with 52,471 researcher IDs, available names and affiliations, principal investigator (PI) records, and links between publications and ICPSR studies. |
