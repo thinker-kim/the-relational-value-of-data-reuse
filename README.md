@@ -5,6 +5,8 @@ citations? This study introduces author data coupling (ADC) to measure shared
 dataset use between researchers. Higher ADC was associated with a greater
 likelihood of first coauthorship and higher citation performance.
 
+## How we built the data
+
 We used MICA data to identify publications that cite ICPSR datasets and
 the datasets they cite. We linked the publications and their authors to
 OpenAlex records for publication histories, affiliations, references,
