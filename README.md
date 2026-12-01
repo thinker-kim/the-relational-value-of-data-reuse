@@ -7,46 +7,58 @@ likelihood of first coauthorship and higher citation performance.
 
 ## How we built the data
 
-We used MICA data to identify publications that cite ICPSR datasets and
-the datasets they cite. We linked the publications and their authors to
-OpenAlex records for publication histories, affiliations, references,
-topics, and citations. We used these records to measure how much data
-researcher pairs used in common and to track later coauthorship and citation
-performance. The source dataset is [ICPSR 38845 v1](https://doi.org/10.3886/ICPSR38845.v1).
-See the [MICA data paper](https://www.nature.com/articles/s41597-024-03303-2#Sec6)
-and the [study metadata download](https://doi.org/10.5281/zenodo.8432666).
+We used [MICA data](https://doi.org/10.3886/ICPSR38845.v1) to identify
+publications citing ICPSR datasets. We linked these publications and their
+authors to OpenAlex to obtain publication histories, affiliations, references,
+topics, and citations. We used these records to measure shared dataset use
+between researcher pairs and track later coauthorship and citation performance.
+See the [MICA data paper](https://www.nature.com/articles/s41597-024-03303-2)
+and the [study metadata release](https://doi.org/10.5281/zenodo.8432666)
+for details about the source data.
 
-This GitHub repository shares matched OpenAlex author IDs, links between
-publications and ICPSR datasets, and summary results. The
-[run guide](docs/reproduction.md) shows how to use the shared data and
-original records to collect OpenAlex publication and citation records,
-build researcher pairs and analysis variables, and run the main and
-robustness analyses. The [data guide](data/README.md) lists the shared
-fields and explains how to look them up in the original sources.
+## What we share and how to use it
 
-## Why we share selected data
-
-- **ICPSR records.** We direct readers to ICPSR for the original records
-  to respect its redistribution terms.
-- **Researcher-pair data.** We keep the full researcher-pair files separately
-  because of their size. Recreating the original pairs requires the original
-  inputs and saved matching files.
+This repository provides matched OpenAlex author IDs, publication–dataset
+links, PI records, and summary results. We link to the original sources for
+additional records and provide code to collect OpenAlex records, build
+researcher pairs and analysis variables, and run the main and robustness analyses.
 
 | Location | Contents |
 | --- | --- |
-| [`data/`](data/) | One CSV with 52,471 researcher IDs, available names and affiliations, principal investigator (PI) records, and links between publications and ICPSR studies. |
-| [`scripts/`](scripts/) · [`model/`](model/) | Code to collect publication records, build variables, and run the main and robustness analyses. |
+| [`data/`](data/) | One CSV covering 52,471 researchers, with author IDs, available names and affiliations, principal investigator (PI) records, and publication–dataset links. |
+| [`scripts/`](scripts/) · [`model/`](model/) | Code to collect records, build the analysis data, and run the models. |
 | [`results/`](results/) | Summary results for the paper and supplement. |
-| [`docs/`](docs/) | Steps for running the code, variable definitions, and a guide to the tables and figures. |
+| [`docs/`](docs/) | Run instructions, variable definitions, and a table and figure index. |
 
-Follow the [setup and run steps](docs/reproduction.md) to check the shared
-data and recreate Figures 2–4.
+The [data guide](data/README.md) explains the shared fields and how to find
+related information in the original sources. The [run guide](docs/reproduction.md)
+explains how to use the shared data and original records to run the code.
 
-- [Outcomes, explanatory variables, and controls](docs/data_dictionary.md)
-- [Manuscript table and figure index](docs/output_mapping.csv)
+## Why we share selected data
+
+- **ICPSR records.** We link to the original records instead of redistributing
+  them to respect ICPSR's terms of use.
+- **Researcher-pair data.** We omit the full researcher-pair files because of
+  their size and provide code to build them. Recreating the original pairs
+  requires the original inputs and saved matching files.
+
+## Run the code
+
+Start with the [run guide](docs/reproduction.md) to check the shared files
+and recreate Figures 2–4 from the saved estimates. You can also collect current
+OpenAlex records and build a new analysis using the shared data and the original
+ICPSR bibliography workbook.
+
+Current OpenAlex records and newly matched comparison pairs may produce
+different results. Rerunning the original analysis requires additional
+historical inputs and matching files. A full rerun of the original models
+has not yet been verified.
+
+- [Variable definitions](docs/data_dictionary.md)
+- [Table and figure index](docs/output_mapping.csv)
 
 A versioned archive is planned on Zenodo. The DOI will be added once available.
 
 ## Contact
 
-`hyowonkim@arizona.edu`
+[hyowonkim@arizona.edu](mailto:hyowonkim@arizona.edu)
