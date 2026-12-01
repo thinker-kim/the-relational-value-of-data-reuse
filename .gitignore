@@ -20,3 +20,11 @@ robustness/
 /manifests/*
 !/manifests/historical/
 /manifests/.*
+
+# Local snapshots and runtime markers from the original project
+*.before_*
+*.backup_*
+backup_before_annual_c5/
+.job.lock
+.optimized_done_*
+adc_citation_watchdog.py

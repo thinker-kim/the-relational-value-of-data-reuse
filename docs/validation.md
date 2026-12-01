@@ -8,6 +8,12 @@
 - Passed the exact tied-rank correlation self-test and the OLS, VIF, and repeated/reversed-dyad covariance self-tests.
 - Rendered Figures 2–4 in PDF and PNG using the packaged aggregate files. The rendering script uses the original archived estimates.
 
+## Repository layout audit
+
+The [rename map](script_renames.csv) covers the 19 numbered entry points, three shared helpers, and the model engine at `reference_v45/model_engine.py`. The five `results/v45_*` directories retain their canonical runtime names. Historical QC is under `manifests/historical/`. The private input subdirectories are documented in the [input guide](../inputs/README.md) and are created in the private run directory when authorized inputs are staged.
+
+The tracked files exclude the watchdog, backups, bytecode, credentials, runtime markers, and raw inputs. The 243 tracked result CSV headers were screened for researcher-, work-, study-, and pair-identifier columns. See the [source inventory](file_inventory.csv) for file-level inclusion and exclusion decisions.
+
 ## Reproduction limits
 
 The full pipeline remains unverified. The measurement reconstruction preflight detected missing historical inputs, including the analytic dyad sample, PI scaffold, OpenAlex-dependent intermediates, and ABC checkpoints. See the [input guide](../inputs/README.md) and [reproduction instructions](reproduction.md) for the required layout and stage dependencies. The two identifier-bearing robustness Parquets were inspected for metadata only and are documented in [withheld_artifacts.csv](withheld_artifacts.csv).
