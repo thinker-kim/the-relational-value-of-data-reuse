@@ -15,3 +15,19 @@ Stage authorized copies at the following paths inside the private `ADC_ROOT`.
 | `staging/zero_checkpoints_abc/` | Original ABC matched-zero checkpoints |
 
 The foundation script uses `REF_ID`, `matched_sci_id`, `AUTHOR`, `AUTHOR_FIRST_LAST`, `matched_sci_name`, `DOI`, `YEAR_PUB`, and `STUD_NUMS` when creating the matched-bibliography intermediate. An ID-only projection has not been demonstrated to reproduce that output. Retain the original inputs locally. Candidate cohort and matching files were located outside the release checkout. The PI input and archived checkpoint were not found in the supplied analysis archives. See [source provenance](../docs/data_sources.md).
+
+## Obtain the ICPSR study metadata
+
+Download the MICA public release v1.0 by Sara Lafia and David Bleckley (2023).
+Extract `data_transform/ICPSR_STUDIES.csv` and place it at
+`inputs/icpsr/ICPSR_STUDIES.csv` in the private run directory.
+The released CSV matched the local analysis copy by SHA-256.
+
+- [MICA public release v1.0](https://doi.org/10.5281/zenodo.8432666)
+- SHA-256: `4be1c94cf6c4f500300387bbbeac028a795cd32889d44ad310d3cab43ab86b1b`
+
+The bibliography workbook `ICPSR_BIBLIOGRAPHY.xlsx` requires separate sourcing.
+The Zenodo ZIP does not contain that workbook. See the [ICPSR study record](https://doi.org/10.3886/ICPSR38845.v1)
+for the dataset and access information. The author-level match crosswalk and
+cohort identifiers are held separately. The foundation script requires the
+historical crosswalk with the fields listed above.
