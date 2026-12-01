@@ -1,7 +1,9 @@
 # The Relational Value of Data Reuse: How Author Data Coupling Is Associated with Coauthorship and Citation Performance
 
-Replication materials for Hyowon Kim and Sarah Bratt. The study relates
-author data coupling (ADC) to first coauthorship and citation performance.
+Do researchers who use the same datasets later collaborate and receive more
+citations? This study introduces author data coupling (ADC) to measure shared
+dataset use between researchers. Higher ADC was associated with a greater
+likelihood of first coauthorship and higher citation performance.
 
 | Location | Contents |
 | --- | --- |
