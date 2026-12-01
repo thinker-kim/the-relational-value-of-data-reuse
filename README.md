@@ -16,21 +16,21 @@ performance. The source dataset is [ICPSR 38845 v1](https://doi.org/10.3886/ICPS
 See the [MICA data paper](https://www.nature.com/articles/s41597-024-03303-2#Sec6)
 and the [study metadata download](https://doi.org/10.5281/zenodo.8432666).
 
-This repository provides selected data, summary results, and
-code to build the analysis variables and run the main and robustness
-analyses. See the [data guide](data/README.md) for what is included and
-where to find details in the original sources.
+This GitHub repository shares matched OpenAlex author IDs, links between
+publications and ICPSR datasets, and summary results. The
+[run guide](docs/reproduction.md) shows how to use the shared data and
+original records to collect OpenAlex publication and citation records,
+build researcher pairs and analysis variables, and run the main and
+robustness analyses. The [data guide](data/README.md) lists the shared
+fields and explains how to look them up in the original sources.
 
 ## Why we share selected data
 
-- **Source data.** We share selected data derived from ICPSR and OpenAlex
-  records. To respect the original providers’ redistribution terms, we link
-  to the source files and provide [code and instructions](docs/reproduction.md)
-  for building the analysis data.
-- **Researcher-pair data.** The full researcher-pair files are large, so we
-  share summary results and the [code used to construct the pairs and calculate
-  the analysis variables](docs/data_dictionary.md). Recreating the original
-  pairs requires the original inputs and matching files.
+- **ICPSR records.** We direct readers to ICPSR for the original records
+  to respect its redistribution terms.
+- **Researcher-pair data.** We keep the full researcher-pair files separately
+  because of their size. Recreating the original pairs requires the original
+  inputs and saved matching files.
 
 | Location | Contents |
 | --- | --- |
