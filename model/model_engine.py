@@ -23,10 +23,10 @@ AP=ADC_OUT/'04_author_paper_year.parquet'
 PN=ADC_OUT/'05_paper_normalized_c5.parquet'
 DL=ADC_OUT/'01_dataset_long.parquet'
 COAUTH=ADC_OUT/'07_coauthor_first_year.parquet'
-TOPIC_CSV=BASE/'adc_authors_all_sciscinet_papers_topics_withkey_2026-09-16'/'adc_authors_all_sciscinet_papers_with_topics.csv'
+TOPIC_CSV=ADC_OUT/'paper_topics.csv'
 PI_FILE=ADC_OUT/'08_pi_author_study_release.parquet'
-INSTITUTION_FILE=BASE/'citing_icpsr_dataset_author_level_with_metrics_1230.csv'
-DEFAULT_OUT=BASE/'adc_zero_inclusive_2026-09-27_v4_5_finaldesign'
+INSTITUTION_FILE=ADC_OUT/'author_institutions.csv'
+DEFAULT_OUT=BASE/'results'/'baseline'
 SEED=20260920
 ZERO_MATCH_ATTEMPTS=6
 CAREER_MAX=80
@@ -1238,10 +1238,6 @@ def make_results_assets(c,out):
     generate_marginal_predictions(c,out); make_publication_tables(out); make_publication_figures(out)
     (out/'RESULTS_ASSETS_README.txt').write_text('''One-pass manuscript outputs generated from the same final v4.5 temporal/complete-case analysis run.\n\nMain text: Figure 2 H1/H2 marginal predictions; Figure 3 H3 statistical indirect-association decomposition; Figure 4 H4 marginal interaction plots; Tables 1-4 in CSV and LaTeX.\n\nSupplement: Figure S1 H1/H2 coefficient plots; Figure S2 H4 coefficient plots.\n\nPredictions are anchored at the observed model-sample outcome and predictor means while varying focal predictors, which is algebraically consistent with averaging the index-year within-estimator predictions. Confidence bands propagate the unordered dyadic actor-overlap robust coefficient covariance. Citation predictions are back-transformed from the fitted log(1 + citation outcome) scale.\n''')
 
-def write_outputs_readme(out):
-    txt='''ADC zero-inclusive outputs v4.5 — final temporal/complete-case design\n\nBaseline citation means are not imputed; genuine zeros remain eligible. Institutional overlap is missing when either researcher lacks institution records, and model-complete samples exclude those dyads. ADC=0 matching and all H1-H4 analyses require no direct coauthorship through T+2. H2, H3, and H4b additionally require an observed T+3:T+7 citation outcome.\n\nLarge intermediates are scratch-only.\n\n00_manifest.json: design/configuration\n01_input_schema.csv: schema audit (includes PI and institution sources)\n02_positive_counts_by_year.csv: positive ADC cohorts\n03_zero_match_qc_by_year.csv: pseudo-T zero matching success\n04_combined_sample_qc.csv: combined sample counts/rates\n05_variable_descriptives.csv: descriptive statistics\n06_missingness.csv: variable missingness\n07_main_coefficients.csv: all model coefficients\n08_main_model_diagnostics.csv: model N/authors/within-R2\n09_key_results.csv: focal coefficients\n10_followup_qc_by_year.csv: cohort outcome/topic coverage\n11_paper_variable_dictionary.csv: manuscript variable definitions\n12_paper_descriptives_model_scale.csv: model-scale descriptives\n13_paper_descriptives_raw_scale.csv: raw-scale descriptives\n14_paper_table1_H1_H2.csv: manuscript-ready H1/H2 descriptive subset\n15_paper_descriptives_by_coupling_status.csv: ADC=0 vs ADC>0 descriptives\n16_paper_sample_flow.csv: sample sizes/coverage\n17_ever_controls_source_qc.csv: source coverage for all-time PI/institution controls\n18_ever_controls_sample_qc.csv: PI/institution-control distributions by analytic sample\n19_h3_indirect_association.csv: same-sample H3 a-path, b-path, direct, total, and a*b indirect association with dyadic-robust delta-method CI\n\nNew v4.3 model controls:\n- ever_pi_count: 0, 1, or 2 dyad members recovered from the legacy matched-person PI intermediate.\n- ever_institution_overlap: 1 if both researchers have institution records and ever share at least one observed institution ID; 0 if both are observed with no overlap; missing if either researcher lacks institution data.\n\nBoth are treated as all-time controls. PI status is recovered from the prior matched-person PI intermediate; institution overlap has no usable dyad-aligned timing. They are not interpreted as pre-index covariates. Missing institutional coverage is not coded as no overlap.\n\nNew v4.4 H3 analysis:\n- H3_TOTAL estimates the ADC-citation association on the H3 sample.\n- H3_A_PATH estimates ADC -> subsequent first coauthorship on the same H3 sample.\n- H3_PATH estimates citation performance on ADC + subsequent first coauthorship on the same H3 sample.\n- 19_h3_indirect_association.csv reports a*b and a 95% CI using a joint dyadic actor-overlap robust delta method.\n- Interpret a*b as a statistical indirect association, not a causal mediation effect.\n'''
-    (out/'README_outputs.txt').write_text(txt)
-
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--output-dir',default=str(DEFAULT_OUT))
@@ -1252,7 +1248,7 @@ def main():
     p.add_argument('--checkpoint-zero-dir',default=None,help='optional persistent directory for per-year zero checkpoints')
     args=p.parse_args()
     validate_inputs(); out=Path(args.output_dir); out.mkdir(parents=True,exist_ok=True); scratch=scratch_dir(args.scratch); tmp=scratch/'duckdb_tmp'; tmp.mkdir(exist_ok=True)
-    manifest(out,scratch,args); write_outputs_readme(out)
+    manifest(out,scratch,args)
     c=connect(scratch/'adc_zero.duckdb',tmp,args.threads,args.memory_gb)
     try:
         schema_report(c,out); source_views(c); positive_counts(c,out)

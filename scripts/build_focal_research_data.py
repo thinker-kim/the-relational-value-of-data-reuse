@@ -23,10 +23,21 @@ def doi_key(value):
     return re.sub(r"^https?://(dx\.)?doi\.org/", "", value.strip(" ")).lower() if value else ""
 
 
-def scan_openalex_works(source, cohort, refs_by_doi):
+def add_institutions(institutions, author, authorship):
+    for entry in authorship.get("institutions") or []:
+        institution = short_id(entry.get("id"))
+        if re.fullmatch(r"I[0-9]+", institution):
+            key = (author, institution)
+            name = (entry.get("display_name") or "").strip()
+            institutions[key] = max(name, institutions.get(key, ""))
+
+
+def scan_openalex_works(source, cohort, refs_by_doi, row_groups=None):
     names = {}
     works_by_ref = defaultdict(set)
-    for batch in pq.ParquetFile(source).iter_batches(batch_size=2048, columns=["id", "payload"]):
+    institutions = {}
+    for batch in pq.ParquetFile(source).iter_batches(
+            batch_size=512, row_groups=row_groups, columns=["id", "payload"]):
         for work_id, payload in zip(batch.column(0).to_pylist(), batch.column(1).to_pylist()):
             work = load_payload(payload)
             paper = short_id(work_id)
@@ -37,13 +48,14 @@ def scan_openalex_works(source, cohort, refs_by_doi):
                 profile = entry.get("author") or {}
                 author = short_id(profile.get("id"))
                 if author in cohort:
+                    add_institutions(institutions, author, entry)
                     name = (profile.get("display_name") or "").strip()
                     if name:
                         candidate = (int(year) if year is not None else -1, name)
                         names[author] = max(candidate, names.get(author, candidate))
     resolved = {ref_id: next(iter(works)) for ref_id, works in works_by_ref.items()
                 if len(works) == 1}
-    return names, resolved
+    return names, resolved, institutions
 
 
 def read_cohort(path):
@@ -94,21 +106,32 @@ def read_pi_links(pi_path, studies_path, cohort):
     return pi_authors, links
 
 
-def write_focal_data(output, cohort, names, pi_authors, pi_links, author_refs, studies, resolved):
+INSTITUTION_FIELDS = ("openalex_institution_id", "institution_name")
+
+
+def institution_rows(institutions):
+    for (author, institution), name in sorted(institutions.items()):
+        yield ("author_institution", author, "", "", "", "", "", "", institution, name)
+
+
+def write_focal_data(output, cohort, names, pi_authors, pi_links, author_refs, studies, resolved,
+                     institutions):
     with output.open("x", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(["record_type", "openalex_author_id", "openalex_display_name", "ever_icpsr_pi",
-                         "icpsr_ref_id", "openalex_work_id", "icpsr_study_id", "icpsr_series_id"])
+                         "icpsr_ref_id", "openalex_work_id", "icpsr_study_id", "icpsr_series_id",
+                         *INSTITUTION_FIELDS])
         for author in sorted(cohort):
             writer.writerow(("author", author, names.get(author, (None, ""))[1],
-                             int(author in pi_authors), "", "", "", ""))
+                             int(author in pi_authors), "", "", "", "", "", ""))
         for author, study, series in sorted(pi_links):
-            writer.writerow(("pi_study", author, "", "", "", "", study, series))
+            writer.writerow(("pi_study", author, "", "", "", "", study, series, "", ""))
         for author, ref in sorted(author_refs):
-            writer.writerow(("author_publication", author, "", "", ref, resolved.get(ref, ""), "", ""))
+            writer.writerow(("author_publication", author, "", "", ref, resolved.get(ref, ""), "", "", "", ""))
         for ref, study_ids in sorted(studies.items()):
             for study in sorted(study_ids):
-                writer.writerow(("publication_study", "", "", "", ref, resolved.get(ref, ""), study, ""))
+                writer.writerow(("publication_study", "", "", "", ref, resolved.get(ref, ""), study, "", "", ""))
+        writer.writerows(institution_rows(institutions))
 
 
 def main():
@@ -124,9 +147,9 @@ def main():
 
     cohort = read_cohort(args.cohort_parquet)
     refs, studies, author_refs = bibliography_links(args.bibliography_matches, args.bibliography_studies, cohort)
-    names, resolved = scan_openalex_works(args.works_parquet, cohort, refs)
+    names, resolved, institutions = scan_openalex_works(args.works_parquet, cohort, refs)
     pi_authors, pi_links = read_pi_links(args.pi_parquet, args.study_metadata, cohort)
-    write_focal_data(args.output_csv, cohort, names, pi_authors, pi_links, author_refs, studies, resolved)
+    write_focal_data(args.output_csv, cohort, names, pi_authors, pi_links, author_refs, studies, resolved, institutions)
 
 
 if __name__ == "__main__":

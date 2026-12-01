@@ -78,6 +78,7 @@ def check_results():
 def check_shared_data():
     path = ROOT / "data/focal_research_data.csv"
     authors, refs, author_refs, pi_authors, links = set(), {}, set(), set(), set()
+    institutions = set()
     for row in rows(path):
         kind = row["record_type"]
         author = row["openalex_author_id"]
@@ -91,6 +92,12 @@ def check_shared_data():
             authors.add(author)
             if row["ever_icpsr_pi"] == "1":
                 pi_authors.add(author)
+        elif kind == "author_institution":
+            institution = row["openalex_institution_id"]
+            require(author in authors and re.fullmatch(r"I[0-9]+", institution),
+                    "Invalid author–institution link")
+            require((author, institution) not in institutions, "Duplicate author–institution link")
+            institutions.add((author, institution))
         elif kind == "pi_study":
             require(author in pi_authors and study.isdigit(), "Invalid PI-study link")
         elif kind == "author_publication":
@@ -107,7 +114,8 @@ def check_shared_data():
             require(refs.setdefault(ref, work) == work, "Inconsistent ICPSR reference resolution")
     require(len(authors) == 52471, "Unexpected focal cohort size")
     require(author_refs == {ref for ref, _ in links}, "Unlinked ICPSR reference")
-    print("Shared cohort and ICPSR identifier links checked")
+    require(institutions, "Missing author–institution links")
+    print("Shared cohort, institution, and ICPSR identifier links checked")
 
 
 def check_runtime():

@@ -3,12 +3,36 @@ set -euo pipefail
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 python="${PYTHON:-python3}"
 usage() {
-  echo "Usage: bash scripts/run_pipeline.sh STAGE [arguments]"
-  echo "Stages: verify foundation works filter export prefill citations citation-qc histories normalize adc describe covariates prepare thirdparty model compare reconstruct validate nested"
+  cat <<'EOF'
+Usage: bash scripts/run_pipeline.sh STAGE [arguments]
+
+Start here:
+  quickstart OUTPUT_DIR   Verify included data and results, then render Figures 2–4
+  verify                 Check the released data and results
+  collect                Collect and export Works for the shared author cohort
+
+Build variables from historical inputs:
+  foundation, filter, works, export, prefill, citations
+  histories, normalize, adc, covariates, prepare, thirdparty
+
+Run analyses:
+  model --mode MODE      baseline, abc, thirdparty, combined, or strict5
+  compare, reconstruct, validate, nested
+EOF
 }
 stage="${1:-}"
 case "$stage" in
   ''|help|--help) usage; exit 0 ;;
+  quickstart)
+    [[ $# == 2 ]] || { usage >&2; exit 2; }
+    "$python" "$repo/scripts/verify_release.py"
+    exec "$python" "$repo/scripts/render_manuscript_figures.py" "$repo/results" --output "$2"
+    ;;
+  collect)
+    [[ $# == 1 ]] || { usage >&2; exit 2; }
+    bash "$repo/scripts/run_pipeline.sh" works --cohort-csv "$repo/data/focal_research_data.csv"
+    ADC_EXPORT_SKIP_AUTHOR_PROFILES=1 exec bash "$repo/scripts/run_pipeline.sh" export
+    ;;
   verify) shift; exec "$python" "$repo/scripts/verify_release.py" "$@" ;;
   foundation) script=01_prepare_icpsr_inputs ;;
   works) script=02_collect_openalex_works ;;
@@ -16,11 +40,9 @@ case "$stage" in
   export) script=04_export_openalex_metadata ;;
   prefill) script=05_prefill_citation_counts ;;
   citations) script=06_collect_annual_citations ;;
-  citation-qc) script=07_check_citation_coverage ;;
   histories) script=08_build_researcher_histories ;;
   normalize) script=09_normalize_citation_performance; marker=citation_metrics ;;
   adc) script=10_compute_author_data_coupling ;;
-  describe) script=11_describe_positive_adc ;;
   covariates) script=12_compute_dataset_covariates ;;
   prepare) script=13_prepare_model_inputs; marker=v45_adapter ;;
   thirdparty) script=14_compute_third_party_adjusted_adc; marker=thirdparty_evidence ;;

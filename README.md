@@ -5,10 +5,14 @@ author data coupling (ADC) to first coauthorship and citation performance.
 
 | Location | Contents |
 | --- | --- |
-| [`data/`](data/) | One CSV for 52,471 researchers, PI records, and ICPSR publication and study links keyed by the original `REF_ID`. |
+| [`data/`](data/) | One CSV for 52,471 researchers, observed OpenAlex affiliations, PI records, and ICPSR publication and study links keyed by the original `REF_ID`. |
 | [`scripts/`](scripts/) · [`model/`](model/) | Collection, variable construction, and the shared model engine. The model runner fits `baseline`, `abc`, `thirdparty`, `combined`, and `strict5`. |
 | [`results/`](results/) | Selected aggregate CSVs supporting the manuscript and supplement. |
 | [`docs/`](docs/) | Execution instructions, variable definitions, and the table and figure index. |
+
+Start with `bash scripts/run_pipeline.sh quickstart ./rendered-figures`
+after installing the dependencies. It verifies the shared files and draws
+Figures 2–4 from the included results.
 
 - [Reproduction and data construction](docs/reproduction.md)
 - [Outcomes, explanatory variables, and controls](docs/data_dictionary.md)
