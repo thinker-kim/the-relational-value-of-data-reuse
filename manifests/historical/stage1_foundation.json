@@ -1,0 +1,11 @@
+{
+  "focal_authors": 53971,
+  "authors_absent_from_match_csv": 0,
+  "bib_rows": 106403,
+  "bib_unique_ref": 106403,
+  "bib_study_pairs": 218044,
+  "bib_author_name_rows": 265102,
+  "study_metadata_rows": 11733,
+  "study_ids": 11728,
+  "pi_rows": 2884
+}

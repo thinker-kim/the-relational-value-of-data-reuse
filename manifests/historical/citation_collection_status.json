@@ -1,0 +1,41 @@
+{
+  "target_works": 5481904,
+  "progress_by_state": [
+    [
+      "done",
+      5477036
+    ],
+    [
+      "error",
+      66
+    ]
+  ],
+  "api_requests_this_run": 0,
+  "newly_completed": 0,
+  "errors_this_run": 0,
+  "counts_by_source": [
+    [
+      "counts_by_year",
+      844
+    ],
+    [
+      "filtered_group_by_year",
+      2087779
+    ],
+    [
+      "local_counts_by_year",
+      978964
+    ],
+    [
+      "local_lifetime_zero",
+      1266450
+    ],
+    [
+      "no_observation_window",
+      1142999
+    ]
+  ],
+  "citation_year_rows": 19712442,
+  "citation_through_year": 2025,
+  "counts_by_year_trusted_from": 2018
+}

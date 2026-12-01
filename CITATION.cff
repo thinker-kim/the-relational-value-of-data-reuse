@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this replication package, please cite the associated manuscript and record the package commit."
+title: "The Relational Value of Data Reuse: How Author Data Coupling Is Associated with Coauthorship and Citation Performance"
+type: software
+authors:
+  - family-names: Kim
+    given-names: Hyowon
+  - family-names: Bratt
+    given-names: Sarah

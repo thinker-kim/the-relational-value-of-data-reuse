@@ -1,0 +1,22 @@
+{
+  "total_works": 5481904,
+  "completed_checkpoints": 5477036,
+  "usable_citation_counts": 4334037,
+  "annual_records": 19712442,
+  "inconsistent_annual_count": 0,
+  "states": {
+    "done": 5477036,
+    "error": 66
+  },
+  "sources": {
+    "counts_by_year": 844,
+    "filtered_group_by_year": 2087779,
+    "local_counts_by_year": 978964,
+    "local_lifetime_zero": 1266450,
+    "no_observation_window": 1142999
+  },
+  "future_year_works": 1142999,
+  "missing_year_works": 4868,
+  "unresolved_at_most": 4868,
+  "through_year": 2025
+}

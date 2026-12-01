@@ -1,0 +1,23 @@
+{
+  "run_date": "2026-09-27",
+  "baseline_missing_policy": "Both author baseline citation means required; observed zero retained; missing values excluded from every model",
+  "parent_version": "v4.5 final-design rerun v2: T+2 non-coauthorship eligibility applied in zero matching and all H1-H4 models; institutional missingness preserved",
+  "design": "zero-inclusive ADC design with T+2 non-coauthorship eligibility throughout, same-sample H3 statistical indirect-association estimation (a*b), and joint dyadic actor-overlap robust delta-method inference",
+  "exposure": "log1p(ADC), eligible independent dataset-use counts cumulative through T+2",
+  "baseline_recent": "T-5:T-1",
+  "baseline_citation": "T-9:T-5",
+  "outcome": "T+3:T+7",
+  "zero_match": "retain one endpoint; replace the other within year/career/productivity/data-use stratum; require no observed ADC and no direct coauthorship through T+2",
+  "topic": "OpenAlex top3 score-normalized cosine T-5:T-1",
+  "fixed_effects": [
+    "index_year"
+  ],
+  "ever_pi_control": "ever_pi_count: number of dyad members (0,1,2) present in the previously generated matched-person PI intermediate 08_pi_author_study_release.parquet; treated as ever-PI status in this analysis",
+  "institution_control": "ever_institution_overlap: 1 if both authors have observed institution records and ever share >=1 institution id; 0 if both are observed with no overlap; NULL if either author lacks institution data; no year restriction",
+  "temporal_limitation": "PI is recovered from the legacy matched-person PI intermediate and used as an all-time ever-PI control; institution overlap is also all-time because usable dyad-aligned timing is unavailable; all H1-H4 analyses require no direct coauthorship through T+2",
+  "inference": "unordered dyadic actor-overlap robust sandwich",
+  "scratch": "<original research storage>/staging/v45_scratch_strict5",
+  "large_intermediates": "scratch only",
+  "zero_match_attempts": 6,
+  "seed": 20260920
+}

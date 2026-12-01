@@ -1,0 +1,5 @@
+sample,n_before_baseline_filter,n_missing_either_baseline,n_both_baselines_observed,n_both_observed_with_at_least_one_zero
+combined_all,40012652,12168738,27843914,2736572
+H1_H4a_risk,39908058,12153243,27754815,2732754
+H2_H4b_citation_risk,23945592,6501708,17443884,1581818
+H3_citation_risk,23945592,6501708,17443884,1581818

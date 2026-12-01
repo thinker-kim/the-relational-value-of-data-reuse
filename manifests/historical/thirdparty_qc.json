@@ -1,0 +1,16 @@
+{
+  "pairs": 24263256,
+  "unknown": 417777,
+  "adjusted_zero": 423149,
+  "adjusted_positive": 23422330,
+  "original_mismatch": 0,
+  "invalid_adjusted": 0,
+  "invalid_keys": 0,
+  "positive_with_partial_unknown": 365516,
+  "unchanged": 23301593,
+  "reduced": 543886,
+  "expected_pairs": 24263256,
+  "duplicate_keys": 0,
+  "meaning": "original eligible histories; fixed original T; through T+2",
+  "unknown_policy": "positive observed lower bound retained; zero with unknown evidence becomes NULL"
+}

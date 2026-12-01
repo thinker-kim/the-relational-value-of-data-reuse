@@ -1,0 +1,5 @@
+{
+  "positive_dyads": 24263256,
+  "definition": "per dataset exclude all pair-coauthored REF_ID records; cumulative independent histories through T+2",
+  "third_party_adjusted": "NOT YET EXECUTED"
+}

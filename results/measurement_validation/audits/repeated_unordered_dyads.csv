@@ -1,0 +1,6 @@
+sample,n_rows,n_unique_unordered_pairs,repeated_pairs,excess_rows,pairs_repeated_across_years,max_rows_per_pair
+all_rows,40012652.0,39273383,715340,739269.0,538309,6
+H1_complete,26111124.0,25633106,461388,478018.0,338450,6
+H2_complete,22269560.0,21843866,410446,425694.0,299939,6
+H1_common_adjusted,25916228.0,25439558,460074,476670.0,337124,6
+H2_common_adjusted,22105808.0,21681234,409355,424574.0,298839,6
