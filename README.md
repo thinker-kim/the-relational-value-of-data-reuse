@@ -12,6 +12,10 @@ Replication materials for the manuscript by Hyowon Kim and Sarah Bratt. ADC meas
 
 The [manuscript output map](docs/output_mapping.csv) locates the source files for each table and figure. The [pipeline guide](docs/reproduction.md) explains the input preparation, execution order, and requirements for each analysis.
 
+## Data construction code
+
+The [data construction guide](docs/data_build.md) links the cohort, citation, ADC, and model-input scripts to their inputs and outputs. It also gives commands to verify the shared results and regenerate figures without accessing the raw source data.
+
 ## Original data and access
 
 The original ICPSR administrative data come from the MICA project, described by [Hemphill et al. (2024)](https://www.nature.com/articles/s41597-024-03303-2#Sec6) and archived as [ICPSR 38845, version 1](https://doi.org/10.3886/ICPSR38845.v1). The [input guide](inputs/README.md) links to the byte-identical public Zenodo copy of the study metadata CSV and lists the other historical inputs.
