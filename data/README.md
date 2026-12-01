@@ -20,4 +20,4 @@ OpenAlex metadata are [CC0](https://help.openalex.org/data/licenses/).
 The [ICPSR Bibliography](https://www.icpsr.umich.edu/sites/icpsr/find-data/citations)
 supplies the publication–study links, and the
 [MICA study metadata](https://doi.org/10.5281/zenodo.8432666) supply series IDs.
-See the [input guide](../inputs/README.md) for original-source access.
+See the [repository README](../README.md) for the original data citation.

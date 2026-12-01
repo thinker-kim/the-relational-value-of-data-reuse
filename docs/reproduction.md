@@ -9,7 +9,7 @@ python -m pip install -r requirements.txt
 bash scripts/run_pipeline.sh verify
 ```
 
-The verifier works without scientific Python packages. Use `--check-runtime` to import the required libraries and report their versions. For data processing, source an edited copy of `config.example.env`, stage authorized inputs according to [inputs/README.md](../inputs/README.md), then run individual stages. The launcher links the code and engine into the private run directory, and historical results in this repository remain available for comparison.
+The verifier works without scientific Python packages. Use `--check-runtime` to import the required libraries and report their versions. For data processing, source an edited copy of `config.example.env`, provide the source data and historical inputs available to you, then run individual stages. The launcher links the code and engine into the private run directory, and historical results in this repository remain available for comparison.
 
 ## Execution order from source dependencies
 
@@ -18,7 +18,7 @@ The verifier works without scientific Python packages. Use `--check-runtime` to 
 3. Stage the annual citation store. To reconstruct annual counts, the `citations` stage can initialize the database with `--max-requests 0`, followed by `prefill` and opt-in live `citations` as needed. Check the original prefill cutoff before exact replay. `citation-qc` checks coverage. Never substitute fresh data for the historical analysis archive without recording the difference.
 4. Run `histories`, `normalize`, `adc`, and then `describe` or `covariates` as needed. Run `prepare` for model-ready inputs and `thirdparty` for the third-party exposure artifacts.
 5. Run `bash scripts/run_pipeline.sh model --mode MODE` for each of `baseline abc thirdparty combined strict5`, then `compare`. Each mode writes to `results/MODE/` in the private run directory. The default positive input comes from `prepare`. The third-party and combined modes additionally require the adjustment Parquet from `thirdparty`. ABC and combined require observed-reference histories from `histories`. The runner also accepts `--positive-file`.
-6. For exact measurement validation, stage original ABC zero checkpoints, original ABC QC and coefficient files under `results/abc/`, and the corresponding verified ABC completion record in the private run. Run `reconstruct --preflight`, then `reconstruct`, `validate`, and `nested`. A freshly run ABC model does not establish that the historical zero rows are identical. The reconstruction checks the original partition inventory and uses the renamed runner's AST preamble. Its completion markers remain runtime evidence, including the historical ABC marker. Generated markers for upstream stages cannot substitute for original ABC checkpoints.
+6. For exact measurement validation, stage original ABC zero checkpoints, original ABC QC and coefficient files and the corresponding verified ABC completion record in the private run. Run `reconstruct --preflight`, then `reconstruct`, `validate`, and `nested`. A freshly run ABC model does not establish that the historical zero rows are identical. The reconstruction checks the original partition inventory and uses the renamed runner's AST preamble. Its completion markers remain runtime evidence, including the historical ABC marker. Generated markers for upstream stages cannot substitute for original ABC checkpoints.
 
 The wrapper preserves the model runner's original defaults of 16 threads and 170 GB and exposes overrides. Other stages use their original default resource settings; the measurement scripts provide explicit resource flags. Actual peak RAM, disk use, and elapsed time were not available in the supplied logs. The historical Works archive covers over 5.4 million works, the candidate pool over 40 million pair observations, and the withheld third-party result ZIP is approximately 421 MB compressed.
 
@@ -46,19 +46,17 @@ python scripts/render_manuscript_figures.py results --output /path/to/figures
 
 ```sh
 python scripts/build_focal_research_data.py \
-  /private/staging/focal_authors.parquet \
-  /private/staging/openalex_unique_work_payloads.parquet \
-  /private/staging/pi_existing.parquet \
-  /private/inputs/icpsr/ICPSR_STUDIES.csv /path/to/focal_research_data.csv \
-  --bibliography-matches /private/staging/focal_bibliography_matches.parquet \
-  --bibliography-studies /private/staging/bib_ref_study.parquet
+  "$COHORT_PARQUET" "$OPENALEX_WORKS_PARQUET" "$PI_PARQUET" \
+  "$ICPSR_STUDY_METADATA_CSV" focal_research_data.csv \
+  --bibliography-matches "$BIBLIOGRAPHY_MATCHES_PARQUET" \
+  --bibliography-studies "$BIBLIOGRAPHY_STUDIES_PARQUET"
 ```
 
 For a model-only replay restricted to the focal cohort, generate the PI lookup:
 
 ```sh
 python scripts/build_focal_pi_model_input.py data/focal_research_data.csv \
-  /private/staging/v45_inputs/08_pi_author_study_release.parquet
+  "$MODEL_PI_LOOKUP_PARQUET"
 ```
 
 The historical matching and cohort-construction programs were unavailable.

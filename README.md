@@ -8,7 +8,7 @@ author data coupling (ADC) to first coauthorship and citation performance.
 | [`data/`](data/) | One CSV for 52,471 researchers, PI records, and ICPSR publication and study links keyed by the original `REF_ID`. |
 | [`scripts/`](scripts/) · [`model/`](model/) | Collection, variable construction, and the shared model engine. The model runner fits `baseline`, `abc`, `thirdparty`, `combined`, and `strict5`. |
 | [`results/`](results/) | Selected aggregate CSVs supporting the manuscript and supplement. |
-| [`inputs/`](inputs/) · [`docs/`](docs/) | Source access, execution instructions, variable definitions, and the table and figure index. |
+| [`docs/`](docs/) | Execution instructions, variable definitions, and the table and figure index. |
 
 - [Reproduction and data construction](docs/reproduction.md)
 - [Outcomes, explanatory variables, and controls](docs/data_dictionary.md)
@@ -19,6 +19,7 @@ The original MICA administrative data are documented in the
 and distributed as [ICPSR 38845 v1](https://doi.org/10.3886/ICPSR38845.v1).
 The package shares selected identifiers, metadata, and aggregate results.
 Original source files and full publication and affiliation histories are
-held separately. [Input sources and access](inputs/README.md)
+held separately. The exact study metadata CSV is available from the
+[MICA v1.0 release](https://doi.org/10.5281/zenodo.8432666).
 
 A versioned archive is planned on Zenodo. The DOI will be added once available.
