@@ -5,6 +5,9 @@ citations? This study introduces author data coupling (ADC) to measure shared
 dataset use between researchers. Higher ADC was associated with a greater
 likelihood of first coauthorship and higher citation performance.
 
+This repository provides selected study data and the code used to build the
+analysis variables and run the main and robustness analyses.
+
 | Location | Contents |
 | --- | --- |
 | [`data/`](data/) | One CSV for 52,471 researchers, researcher affiliations, PI records, and ICPSR publication and study links keyed by the original `REF_ID`. |
